@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cosmos3-Nano AV Forecasting — EPIC-KITCHENS-100 (CC BY-NC 4.0) Showcase</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-elev: #121722;
+    --bg-card: #161c2a;
+    --bg-card-hover: #1c2436;
+    --border: #263147;
+    --border-strong: #374766;
+    --text: #e8eef9;
+    --text-muted: #93a3bf;
+    --text-dim: #667794;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.14);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, 0.16);
+    --rose: #fb7185;
+    --rose-soft: rgba(251, 113, 133, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 18px 22px 48px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+    display: inline-block;
+  }
+  .subtitle {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-family: var(--mono);
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons & Pills */
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.14s ease;
+    text-decoration: none;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--bg-card-hover);
+    border-color: var(--accent);
+  }
+  .btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  .btn.active, .btn.primary {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #e0f2fe;
+  }
+  .btn.solo-active {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: #d1fae5;
+    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
+  }
+  .btn.small {
+    padding: 4px 9px;
+    font-size: 11.5px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .badge.cyan { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+  .badge.green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+  .badge.purple { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.35); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.35); }
+  .badge.muted { background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid var(--border); }
+
+  /* Tabs Row */
+  .tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .dataset-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .dataset-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .dataset-tab:hover { color: var(--text); }
+  .dataset-tab.active {
+    background: var(--bg-card-hover);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+
+  .segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .segmented button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .segmented button.active {
+    background: var(--accent-soft);
+    color: #e0f2fe;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.4);
+  }
+  .segmented button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  /* Section Containers */
+  .section {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Quantitative Table */
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table.metrics {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.metrics th, table.metrics td {
+    padding: 10px 11px;
+    text-align: right;
+    border-bottom: 1px solid rgba(38, 49, 71, 0.65);
+    vertical-align: middle;
+  }
+  table.metrics th {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  table.metrics th:first-child, table.metrics td:first-child {
+    text-align: left;
+  }
+  table.metrics tbody tr:hover {
+    background: rgba(56, 189, 248, 0.04);
+  }
+  table.metrics tbody tr.row-ref {
+    background: rgba(56, 189, 248, 0.035);
+  }
+  table.metrics tbody tr.row-floor {
+    background: rgba(148, 163, 184, 0.03);
+    color: var(--text-muted);
+  }
+  .arm-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 210px;
+  }
+  .arm-name-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .arm-sub {
+    color: var(--text-dim);
+    font-size: 11px;
+  }
+  .val-num {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  .val-best {
+    color: var(--green);
+  }
+  .val-ci {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+  .pending-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--amber);
+    background: var(--amber-soft);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+  }
+
+  /* Category / Domain Filter Pills */
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .filter-pill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .filter-pill:hover { color: var(--text); border-color: var(--border-strong); }
+  .filter-pill.active {
+    background: var(--purple-soft);
+    border-color: var(--purple);
+    color: #ede9fe;
+  }
+
+  /* Clip Selector Cards */
+  .clip-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 11px;
+  }
+  .clip-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .clip-card:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-card-hover);
+    transform: translateY(-1px);
+  }
+  .clip-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35);
+    background: var(--bg-card-hover);
+  }
+  .clip-thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #070a0f;
+    overflow: hidden;
+  }
+  .clip-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .clip-idx-tag {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    background: rgba(11, 14, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .clip-onset-tag {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    background: rgba(11, 14, 20, 0.85);
+    border: 1px solid rgba(251, 113, 133, 0.45);
+    color: var(--rose);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .clip-dur-tag {
+    position: absolute;
+    bottom: 7px;
+    right: 7px;
+    background: rgba(11, 14, 20, 0.85);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .clip-body {
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+  }
+  .clip-text {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .clip-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: auto;
+    font-size: 11px;
+    color: var(--text-dim);
+    flex-wrap: wrap;
+  }
+
+  /* Synchronized Comparison Stage */
+  .stage-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .stage-clip-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .stage-clip-meta {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-family: var(--mono);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* Master Transport & Solo Audio Bar */
+  .transport {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .transport-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .transport-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+  .time-readout {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--text);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 7px;
+    min-width: 140px;
+    text-align: center;
+  }
+  .phase-pill {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 7px;
+    min-width: 124px;
+    text-align: center;
+  }
+  .phase-pill.obs {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+  }
+  .phase-pill.gen {
+    background: var(--amber-soft);
+    color: var(--amber);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+  }
+
+  /* Scrubber with OBS -> GEN split + optional GT Onset marker */
+  .scrubber-box {
+    position: relative;
+    padding: 14px 0 6px;
+  }
+  .scrubber-track {
+    position: relative;
+    height: 10px;
+    border-radius: 999px;
+    background: #1e293b;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .scrubber-obs-zone {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.42), rgba(56, 189, 248, 0.72));
+  }
+  .scrubber-gen-zone {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.25), rgba(167, 139, 250, 0.35));
+  }
+  .scrubber-progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.35);
+    width: 0%;
+  }
+  .scrubber-split-marker {
+    position: absolute;
+    top: 8px;
+    bottom: 2px;
+    width: 2px;
+    background: var(--amber);
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .scrubber-split-label {
+    position: absolute;
+    top: -4px;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--amber);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .scrubber-onset-marker {
+    position: absolute;
+    top: 8px;
+    bottom: 2px;
+    width: 2px;
+    background: var(--rose);
+    box-shadow: 0 0 8px rgba(251, 113, 133, 0.85);
+    pointer-events: none;
+    z-index: 2;
+    display: none;
+  }
+  .scrubber-onset-label {
+    position: absolute;
+    top: -4px;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--rose);
+    white-space: nowrap;
+    pointer-events: none;
+    display: none;
+  }
+  input.scrubber-range {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 8px;
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    z-index: 3;
+  }
+  input.scrubber-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+    cursor: pointer;
+  }
+  input.scrubber-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+    cursor: pointer;
+  }
+
+  /* Solo Audio Switcher */
+  .solo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(38, 49, 71, 0.7);
+  }
+  .solo-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 4px;
+  }
+
+  /* 4-Panel Grid */
+  .panel-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 1180px) {
+    .panel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .panel-grid { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .panel.audio-active {
+    border-color: var(--green);
+    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.45), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .panel-head {
+    padding: 9px 10px;
+    background: rgba(11, 14, 20, 0.55);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .panel-title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .panel-sub {
+    font-size: 10.5px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .video-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #05070b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #05070b;
+  }
+  .video-phase-chip {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(11, 14, 20, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+  }
+  .video-phase-chip.obs { color: var(--accent); border-color: rgba(56, 189, 248, 0.45); }
+  .video-phase-chip.gen { color: var(--amber); border-color: rgba(251, 191, 36, 0.45); }
+
+  .panel-foot {
+    padding: 9px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+  .clip-metric-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .mchip {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .wav-player {
+    width: 100%;
+    height: 30px;
+    filter: invert(0.9) hue-rotate(180deg) saturate(1.1);
+    opacity: 0.9;
+  }
+  .dl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .dl-links {
+    display: flex;
+    gap: 8px;
+  }
+  .dl-links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .dl-links a:hover { text-decoration: underline; }
+
+  .placeholder-box {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 240px;
+  }
+
+  /* Side-by-Side View */
+  .sbs-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .sbs-video {
+    width: 100%;
+    max-height: 540px;
+    border-radius: 10px;
+    background: #05070b;
+    border: 1px solid var(--border);
+  }
+
+  /* Understanding Human Activity with Sounds Diagnostic Panel */
+  .diag-panel {
+    margin-top: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .diag-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1100px) {
+    .diag-grid { grid-template-columns: 1fr; }
+  }
+  .diag-img-box {
+    background: #070a0f;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .diag-img-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+  }
+  .eat-bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .eat-bar-row {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .eat-bar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .eat-bar-track {
+    height: 7px;
+    border-radius: 999px;
+    background: #1e293b;
+    overflow: hidden;
+  }
+  .eat-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  /* Tab 4: Interactive EAT-Large Scatter Explorer */
+  .cluster-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.3fr) minmax(310px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1120px) {
+    .cluster-layout { grid-template-columns: 1fr; }
+  }
+  .cluster-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .cluster-ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    min-width: 82px;
+  }
+  .toggle-chip {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.12s ease;
+  }
+  .toggle-chip:hover { color: var(--text); border-color: var(--accent); }
+  .toggle-chip.active {
+    background: var(--bg-card-hover);
+    color: var(--text);
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.28);
+  }
+  .swatch-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .canvas-card {
+    position: relative;
+    background: #080b11;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  #clusterCanvas {
+    width: 100%;
+    height: 540px;
+    display: block;
+    cursor: crosshair;
+  }
+  .scatter-tooltip {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+    background: rgba(15, 20, 31, 0.96);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    color: var(--text);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    max-width: 280px;
+    display: none;
+  }
+  .inspector-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .note-banner {
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .note-banner.amber {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.3);
+    color: #fde68a;
+  }
+
+  .empty-state {
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .error-banner {
+    background: var(--rose-soft);
+    border: 1px solid rgba(251, 113, 133, 0.4);
+    color: #ffe4e6;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .kbd {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+  }
+  .footer-hint {
+    margin-top: 12px;
+    color: var(--text-dim);
+    font-size: 11.5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: space-between;
+  }
+  .pending-hero {
+    background: var(--bg-card);
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Tab 5: 5-Domain GenAV & Zero-Shot Showcase + Audit Card */
+  .audit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .audit-kv-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .audit-kv-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .audit-kv-body {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .audit-kv-body code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: rgba(56, 189, 248, 0.09);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #bae6fd;
+  }
+  .audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .audit-table th, .audit-table td {
+    padding: 7px 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(38, 49, 71, 0.65);
+    vertical-align: top;
+  }
+  .audit-table th {
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .audit-table td code {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #e2e8f0;
+  }
+  .genav5-domain-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 11px;
+  }
+  @media (max-width: 1260px) {
+    .genav5-domain-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  }
+  .genav5-controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .genav5-ctrl-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .prov-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-family: var(--mono);
+    color: #fecdd3;
+    background: rgba(251, 113, 133, 0.14);
+    border: 1px solid rgba(251, 113, 133, 0.35);
+    border-radius: 6px;
+    padding: 2px 7px;
+  }
+  .indomain-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 2px 7px;
+  }
+  .indomain-pill.epic {
+    background: rgba(52, 211, 153, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: #6ee7b7;
+  }
+  .indomain-pill.ego {
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    color: #ddd6fe;
+  }
+  .indomain-pill.ood {
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1><span class="brand-dot"></span> Cosmos3-Nano AV Forecasting — EPIC-KITCHENS-100 (CC BY-NC 4.0) Showcase</h1>
+      <div class="subtitle">UniPC 35 steps &middot; CFG 6.0 &middot; Shift 10.0 &middot; 48 kHz Stereo &middot; EPIC-KITCHENS-100 (CC BY-NC 4.0) Audio-Visual Forecasting Showcase</div>
+    </div>
+    <div class="topbar-actions">
+      <span class="badge cyan" id="statusBadge">Loading showcase&hellip;</span>
+    </div>
+  </header>
+
+  <div id="errorBox" class="error-banner" style="display:none;"></div>
+
+  <div id="genav5TabRoot">
+    <section class="section" id="genav5AuditSection"></section>
+
+    <div id="genav5ContentRoot" style="display:none;">
+      <section class="section" id="genav5SelectorSection">
+        <div class="section-head">
+          <h2 class="section-title">
+            CC BY-NC 4.0 Scenario (EPIC-Kitchens)
+            <span class="badge green">EPIC-Kitchens (CC BY-NC 4.0)</span>
+            <span class="badge muted" id="genav5ClipCountBadge"></span>
+          </h2>
+          <div style="font-size:11.5px;color:var(--text-dim);">
+            n=1 anecdotal clip per domain &middot; In-domain checkpoints explicitly badged
+          </div>
+        </div>
+
+        <div class="genav5-controls-bar">
+          <div class="genav5-ctrl-group">
+            <span class="ctrl-label" style="min-width:auto;">Seed:</span>
+            <div class="segmented" id="genav5SeedToggle"></div>
+          </div>
+          <div class="genav5-ctrl-group" id="genav5ConfigWrap">
+            <span class="ctrl-label" style="min-width:auto;">Inference Config:</span>
+            <div class="segmented" id="genav5ConfigToggle"></div>
+          </div>
+        </div>
+
+        <div class="genav5-domain-grid" id="genav5DomainStrip"></div>
+      </section>
+
+      <section class="section" id="genav5StageSection">
+        <div class="stage-header">
+          <div>
+            <h2 class="stage-clip-title" id="genav5StageTitle">Select a scenario above</h2>
+            <div class="stage-clip-meta" id="genav5StageMeta"></div>
+          </div>
+          <div class="segmented" id="genav5ViewModeToggle">
+            <button data-view="panels" class="active">4-Panel Sync Stage</button>
+            <button data-view="sbs">Rendered 4-Panel Compare MP4</button>
+          </div>
+        </div>
+
+        <div id="genav5PanelsView">
+          <div class="transport">
+            <div class="transport-row">
+              <div class="transport-group">
+                <button class="btn primary" id="genav5PlayPauseBtn">▶ Play</button>
+                <button class="btn" id="genav5RestartBtn">⏮ Restart</button>
+                <button class="btn active" id="genav5LoopBtn">🔁 Loop: ON</button>
+                <div class="segmented" id="genav5SpeedToggle">
+                  <button data-speed="0.5">0.5&times;</button>
+                  <button data-speed="0.75">0.75&times;</button>
+                  <button data-speed="1" class="active">1.0&times;</button>
+                </div>
+              </div>
+              <div class="transport-group">
+                <span class="phase-pill obs" id="genav5PhasePill">OBS PREFIX</span>
+                <span class="time-readout" id="genav5TimeReadout">0.00s / 0.00s</span>
+              </div>
+            </div>
+
+            <div class="scrubber-box">
+              <div class="scrubber-split-label" id="genav5SplitLabel" style="left:15%;">OBS &rarr; GEN</div>
+              <div class="scrubber-split-marker" id="genav5SplitMarker" style="left:15%;"></div>
+              <div class="scrubber-onset-label" id="genav5OnsetLabel">GT Onset</div>
+              <div class="scrubber-onset-marker" id="genav5OnsetMarker"></div>
+              <div class="scrubber-track">
+                <div class="scrubber-obs-zone" id="genav5ObsZone" style="width:15%;"></div>
+                <div class="scrubber-gen-zone" id="genav5GenZone" style="left:15%;"></div>
+                <div class="scrubber-progress" id="genav5ScrubProgress"></div>
+              </div>
+              <input type="range" min="0" max="1000" value="0" step="1" class="scrubber-range" id="genav5Scrubber" aria-label="Timeline scrubber" />
+            </div>
+
+            <div class="solo-bar" id="genav5SoloBar"></div>
+          </div>
+
+          <div class="panel-grid" id="genav5PanelGrid"></div>
+        </div>
+
+        <div id="genav5SbsView" style="display:none;">
+          <div class="sbs-wrap" id="genav5SbsContainer"></div>
+        </div>
+
+        <div id="genav5DiagWrap" class="diag-panel" style="display:none;"></div>
+
+        <div class="footer-hint">
+          <div>Shortcuts: <span class="kbd">Space</span> Play/Pause &middot; <span class="kbd">R</span> Restart &middot; <span class="kbd">1</span>–<span class="kbd">4</span> Solo Audio &middot; <span class="kbd">M</span> Mute All</div>
+          <div>All standalone WAVs are lossless 48 kHz stereo; MP4s are 48 kHz stereo AAC + H.264.</div>
+        </div>
+      </section>
+
+      <section class="section" id="genav5MetricsSection">
+        <div class="section-head">
+          <h2 class="section-title">
+            <span>Showcase AV Metrics</span>
+            <span class="badge muted" id="genav5MetricsScopeBadge"></span>
+          </h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;">Domain:</span>
+            <div class="segmented" id="genav5MetricsDomainToggle"></div>
+          </div>
+        </div>
+        <div class="note-banner amber" style="margin-bottom:12px;">
+          <strong>Scope &amp; Weight Disclosure:</strong> <code>Pretrained-0</code> uses released base <code>net.*</code> weights (no <code>net_ema.*</code> in checkpoint), whereas <code>EPIC-20k</code> and <code>Ego4D-1250</code> use fine-tuned <code>net_ema</code> weights (1,250 H100 steps). This showcase presents <strong>n=1 EPIC-KITCHENS-100 clip</strong> (<code>P04_30</code>, 2 seeds, anecdotal qualitative demonstration). <code>EPIC-20k</code> is in-domain on EPIC-KITCHENS-100 (recording-disjoint from <code>P04_30</code>); <code>Ego4D-1250</code> and <code>Pretrained-0</code> are evaluated zero-shot on this clip.
+        </div>
+        <div class="table-wrap">
+          <table class="metrics" id="genav5MetricsTable">
+            <thead>
+              <tr>
+                <th>Model / Checkpoint (Weights)</th>
+                <th>Balanced Pareto &darr;</th>
+                <th>Future Video MSE &darr;</th>
+                <th>Video PSNR (dB) &uarr;</th>
+                <th>Audio RMS Err (dB) &darr;</th>
+                <th>Spectral Conv &darr;</th>
+                <th>High-Band 8–24k (dB) &darr;</th>
+                <th>PCEN Env Corr &uarr;</th>
+                <th>PCEN Force MAE &darr;</th>
+              </tr>
+            </thead>
+            <tbody id="genav5MetricsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="licenseSection">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span>Dataset Licensing &amp; Attribution</span>
+          <span class="badge green">EPIC-KITCHENS-100 &middot; CC BY-NC 4.0</span>
+        </h2>
+      </div>
+      <div class="note-banner">
+        <strong>Source Media Attribution:</strong> Ground-truth clip <code>P04_30</code> (<em>close container</em>) is sourced from <strong>EPIC-KITCHENS-100</strong> (Damen et al., <em>&ldquo;Rescaling Egocentric Vision: Collection, Pipeline and Challenges for EPIC-KITCHENS-100&rdquo;</em>, IJCV 2022), licensed under <strong>Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)</strong>.<br/>
+        <strong>Usage Terms:</strong> Non-commercial academic research demonstration with attribution. All generated audio-visual rollouts are produced by Cosmos3-Nano checkpoints (<code>Pretrained-0</code> zero-shot <code>net.*</code>, <code>EPIC-20k</code> <code>net_ema</code>, and <code>Ego4D-1250</code> <code>net_ema</code>) conditioned on the first 0.56 s (17 frames @ 29.97 fps) of this clip.
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const DOMAIN_META = {
+    'epic-kitchens': { label: 'EPIC-KITCHENS-100', short: 'EPIC', color: '#34d399', badgeCls: 'green' },
+  };
+  const GENAV5_DOMAIN_ORDER = ['epic-kitchens'];
+  const GENAV5_DEFAULT_PANEL_ORDER = ['GT', 'Pretrained-0', 'EPIC-20k', 'Ego4D-1250'];
+  const GENAV5_ARM_META = {
+    'GT': { title: 'GT', subtitle: 'Ground Truth Recording (48 kHz Stereo)', badge: { text: 'Reference', cls: 'cyan' }, color: '#38bdf8', weights: 'GT' },
+    'AVAE-Oracle': { title: 'AVAE-Oracle', subtitle: 'Frozen AVAE Encode→Decode Ceiling (48 kHz)', badge: { text: 'Codec Ceiling', cls: 'cyan' }, color: '#22d3ee', weights: 'Oracle' },
+    'Pretrained-0': { title: 'Pretrained-0 (Zero-Shot)', subtitle: 'Released Cosmos3-Nano Base · vs2vs · net.* (no EMA)', badge: { text: 'Zero-Shot · net', cls: 'amber' }, color: '#fbbf24', weights: 'net' },
+    'Pretrained-0 (v2av)': { title: 'Pretrained-0 (v2av A/B)', subtitle: 'Released Base · Native v2av (sound cond=[]) · net.* (seed 42)', badge: { text: 'A/B v2av · net', cls: 'cyan' }, color: '#38bdf8', weights: 'net' },
+    'EPIC-20k': { title: 'EPIC-20k Full-FT', subtitle: '20k EPIC Vanilla · 1,250 H100 steps · net_ema', badge: { text: 'FT · net_ema', cls: 'green' }, color: '#34d399', weights: 'net_ema', inDomain: 'epic-kitchens' },
+    'Ego4D-1250': { title: 'Ego4D Full-FT', subtitle: 'Cross-Domain Vanilla FT · 1,250 H100 steps · net_ema', badge: { text: 'FT · net_ema', cls: 'purple' }, color: '#a78bfa', weights: 'net_ema' },
+  };
+
+  const GENAV5_AUDIT_DEFAULT = {
+    status: 'verified',
+    statusLabel: 'Source-Verified',
+    architecture: 'Pretrained 48 kHz Stereo Non-Causal AVAE (25 Hz, 64 ch, normalize_volume=True, normalize_latents=False) + Causal Wan2.2 Vision VAE + 15.75B Joint Audio-Video DiT (two_way joint attention, video_temporal_causal=False)',
+    headline: 'Official Cosmos3-Nano inference exposes t2vs / i2vs / v2av (condition_frame_indexes_sound=[]) and full-audio ts2v — never partial-prefix vs2vs — though OmniMoTModel reads SequencePlan.condition_frame_indexes_sound directly with no missing flags. All 3 native checkpoints resolve to AVAEModel.normalize_volume=True (peak-0.95 encode; the earlier normalize_volume=False note applied only to the legacy Diffusers fixed-gain path).',
+    abFinding: 'Labeled A/B pass on EPIC-KITCHENS-100 P04_30 (seed=42): Pretrained-0 in its native v2av mode (condition_frame_indexes_sound=[]) scored 3.460 balanced Pareto (SC-2048 7.825, PCEN 0.046) vs 3.466 across seeds 42+43 (seed 42 SC-2048 12.746, PCEN 0.001) for Pretrained-0 in vs2vs, while fine-tuned vs2vs arms scored 1.126 (EPIC-20k, in-domain) and 1.538 (Ego4D-1250, cross-domain) across seeds 42+43. normalize_volume=True stays locked on all checkpoints; UniPC 35 steps, guidance=6.0, shift=10.0, has_negative_prompt=False.',
+    checkpoints: [
+      {
+        name: 'Pretrained-0 (Zero-Shot)',
+        weights: 'net.* only (814 active keys; 0 net_ema.*)',
+        sound_generation_mode: 't2vs/v2av (native) · vs2vs (eval)',
+        condition_frame_indexes_sound: '[] (v2av A/B) · prefix (vs2vs)',
+        normalize_volume: 'True (AVAE peak 0.95)',
+        notes: 'Released base DCP (bf16); 351 unused visual-LM keys cleanly ignored',
+        extra: 'AVAE causal=False · normalize_latents=False · shift=10.0 · CFG=6.0',
+      },
+      {
+        name: 'EPIC-20k Full-FT',
+        weights: 'net_ema (814 keys · 1,250 H100 steps)',
+        sound_generation_mode: 'vs2vs (custom prefix plan)',
+        condition_frame_indexes_sound: 'range(floor(obs_s * 25))',
+        normalize_volume: 'True (AVAE peak 0.95)',
+        notes: 'In-domain on EPIC-KITCHENS-100 (disjoint from P04_30) · FrozenAVAEInterface',
+        extra: 'AVAE causal=False · normalize_latents=False · shift=10.0 · CFG=6.0',
+      },
+      {
+        name: 'Ego4D-1250 Full-FT',
+        weights: 'net_ema (814 keys · 1,250 H100 steps)',
+        sound_generation_mode: 'vs2vs (custom prefix plan)',
+        condition_frame_indexes_sound: 'range(floor(obs_s * 25))',
+        normalize_volume: 'True (AVAE peak 0.95)',
+        notes: 'Cross-domain fine-tune evaluated zero-shot on EPIC-KITCHENS-100 · FrozenAVAEInterface',
+        extra: 'AVAE causal=False · normalize_latents=False · shift=10.0 · CFG=6.0',
+      },
+    ],
+  };
+
+  const METRIC_DEFS = [
+    { key: 'balanced_pareto_loss', dir: -1, digits: 3 },
+    { key: 'future_video_mse', dir: -1, digits: 4 },
+    { key: 'future_video_psnr_db', dir: 1, digits: 2 },
+    { key: 'future_audio_abs_rms_error_db', dir: -1, digits: 2 },
+    { key: 'spectral_convergence_2048', dir: -1, digits: 2 },
+    { key: 'high_band_8_24khz_error_db', dir: -1, digits: 2 },
+    { key: 'pcen_envelope_corr', dir: 1, digits: 3 },
+    { key: 'pcen_force_log_mae', dir: -1, digits: 3 },
+  ];
+
+  const state = {
+    genav5: null,
+    selectedDomain: 'epic-kitchens',
+    seed: '42',
+    config: 'default',
+    viewMode: 'panels',
+    soloAudio: 'GT',
+    loop: true,
+    speed: 1.0,
+    isPlaying: false,
+    videos: {},
+    activePanelOrder: GENAV5_DEFAULT_PANEL_ORDER.slice(),
+    rafId: null,
+    scrubbing: false,
+    metricsDomain: 'overall',
+  };
+
+  const els = {
+    statusBadge: document.getElementById('statusBadge'),
+    errorBox: document.getElementById('errorBox'),
+    auditSection: document.getElementById('genav5AuditSection'),
+    contentRoot: document.getElementById('genav5ContentRoot'),
+    clipCountBadge: document.getElementById('genav5ClipCountBadge'),
+    seedToggle: document.getElementById('genav5SeedToggle'),
+    configToggle: document.getElementById('genav5ConfigToggle'),
+    domainStrip: document.getElementById('genav5DomainStrip'),
+    stageTitle: document.getElementById('genav5StageTitle'),
+    stageMeta: document.getElementById('genav5StageMeta'),
+    viewModeToggle: document.getElementById('genav5ViewModeToggle'),
+    panelsView: document.getElementById('genav5PanelsView'),
+    sbsView: document.getElementById('genav5SbsView'),
+    sbsContainer: document.getElementById('genav5SbsContainer'),
+    playPauseBtn: document.getElementById('genav5PlayPauseBtn'),
+    restartBtn: document.getElementById('genav5RestartBtn'),
+    loopBtn: document.getElementById('genav5LoopBtn'),
+    speedToggle: document.getElementById('genav5SpeedToggle'),
+    phasePill: document.getElementById('genav5PhasePill'),
+    timeReadout: document.getElementById('genav5TimeReadout'),
+    splitLabel: document.getElementById('genav5SplitLabel'),
+    splitMarker: document.getElementById('genav5SplitMarker'),
+    onsetLabel: document.getElementById('genav5OnsetLabel'),
+    onsetMarker: document.getElementById('genav5OnsetMarker'),
+    obsZone: document.getElementById('genav5ObsZone'),
+    genZone: document.getElementById('genav5GenZone'),
+    scrubProgress: document.getElementById('genav5ScrubProgress'),
+    scrubber: document.getElementById('genav5Scrubber'),
+    soloBar: document.getElementById('genav5SoloBar'),
+    panelGrid: document.getElementById('genav5PanelGrid'),
+    diagWrap: document.getElementById('genav5DiagWrap'),
+    metricsScopeBadge: document.getElementById('genav5MetricsScopeBadge'),
+    metricsDomainToggle: document.getElementById('genav5MetricsDomainToggle'),
+    metricsBody: document.getElementById('genav5MetricsBody'),
+  };
+
+  function fmtNum(v, digits) {
+    return typeof v === 'number' && Number.isFinite(v) ? v.toFixed(digits) : '—';
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function canonicalDomain(rawDom) {
+    const k = String(rawDom || '').toLowerCase().trim();
+    if (k === 'epic' || k === 'epic-kitchens' || k === 'epic_kitchens') return 'epic-kitchens';
+    return k || 'epic-kitchens';
+  }
+
+  function getArmMeta(label) {
+    const custom = state.genav5 && state.genav5.arm_meta && state.genav5.arm_meta[label];
+    if (GENAV5_ARM_META[label]) return custom ? Object.assign({}, GENAV5_ARM_META[label], custom) : GENAV5_ARM_META[label];
+    if (custom) return { title: custom.title || label, subtitle: custom.subtitle || 'Labeled A/B Variant', badge: custom.badge || { text: custom.weights || 'A/B', cls: 'cyan' }, color: custom.color || '#38bdf8', weights: custom.weights || 'A/B' };
+    return { title: label, subtitle: 'Labeled A/B Variant', badge: { text: 'A/B', cls: 'cyan' }, color: '#38bdf8', weights: 'A/B' };
+  }
+
+  function normalizeSummary(raw) {
+    const seedsSet = new Set();
+    const abMap = {};
+    if (raw.ab_config_meta && typeof raw.ab_config_meta === 'object') {
+      Object.keys(raw.ab_config_meta).forEach(function (cid) { abMap[cid] = Object.assign({ id: cid }, raw.ab_config_meta[cid]); });
+    }
+    if (Array.isArray(raw.configs)) {
+      raw.configs.forEach(function (cfg) { if (cfg && cfg.id && cfg.id !== 'default') abMap[cfg.id] = Object.assign({}, cfg); });
+    }
+    const scenarios = (raw.scenarios || []).map(function (sc, idx) {
+      const dom = canonicalDomain(sc.domain);
+      const normSeeds = {};
+      if (sc.seeds && Object.keys(sc.seeds).length) {
+        Object.keys(sc.seeds).forEach(function (sk) {
+          seedsSet.add(String(sk));
+          normSeeds[String(sk)] = sc.seeds[sk];
+        });
+      } else if (sc.arm_media) {
+        const sk = String(sc.seed != null ? sc.seed : 42);
+        seedsSet.add(sk);
+        normSeeds[sk] = { side_by_side_mp4: sc.side_by_side_mp4, diagnostic_png: sc.diagnostic_png, arm_media: sc.arm_media, av_metrics: sc.av_metrics || {} };
+      }
+      const normAb = {};
+      const srcAb = sc.ab_configs || sc.ab_variants || {};
+      Object.keys(srcAb).forEach(function (cid) {
+        const e = srcAb[cid] || {};
+        if (!abMap[cid]) abMap[cid] = { id: cid, label: e.label || cid, description: e.description || '', seed: String(e.seed != null ? e.seed : 42) };
+        normAb[cid] = e;
+      });
+      const defaultInDom = dom === 'epic-kitchens' ? ['EPIC-20k'] : [];
+      return Object.assign({}, sc, {
+        index: typeof sc.index === 'number' ? sc.index : idx,
+        index_tag: sc.index_tag != null ? String(sc.index_tag) : String(idx).padStart(2, '0'),
+        domain: dom,
+        in_domain_arms: Array.isArray(sc.in_domain_arms) ? sc.in_domain_arms : defaultInDom,
+        seeds: normSeeds,
+        ab_configs: normAb,
+      });
+    });
+    scenarios.sort(function (a, b) {
+      const ia = GENAV5_DOMAIN_ORDER.indexOf(a.domain);
+      const ib = GENAV5_DOMAIN_ORDER.indexOf(b.domain);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    const seeds = Array.isArray(raw.seeds) && raw.seeds.length ? raw.seeds.map(String) : Array.from(seedsSet).sort();
+    const normArmIds = Array.isArray(raw.arms)
+      ? raw.arms.map(function (a) { return typeof a === 'string' ? a : (a && a.id ? String(a.id) : null); }).filter(Boolean)
+      : [];
+    return Object.assign({}, raw, { scenarios: scenarios, seeds: seeds.length ? seeds : ['42'], arm_ids: normArmIds, ab_configs_list: Object.values(abMap) });
+  }
+
+  function renderAuditCard() {
+    const ov = state.genav5 && state.genav5.config_audit;
+    const a = ov && typeof ov === 'object' ? Object.assign({}, GENAV5_AUDIT_DEFAULT, ov) : GENAV5_AUDIT_DEFAULT;
+    const badgeCls = a.status === 'verified' ? 'green' : 'amber';
+    const hasExtra = (a.checkpoints || []).some(function (ck) { return !!ck.extra; });
+    const rowsHtml = (a.checkpoints || []).map(function (ck) {
+      return '<tr><td><strong>' + escapeHtml(ck.name) + '</strong><div class="arm-sub">' + escapeHtml(ck.notes || '') + '</div></td>' +
+        '<td><code>' + escapeHtml(ck.weights) + '</code></td>' +
+        '<td><code>' + escapeHtml(ck.sound_generation_mode) + '</code></td>' +
+        '<td><code>' + escapeHtml(ck.condition_frame_indexes_sound) + '</code></td>' +
+        '<td><code>' + escapeHtml(ck.normalize_volume) + '</code></td>' +
+        (hasExtra ? '<td>' + escapeHtml(ck.extra || '') + '</td>' : '') + '</tr>';
+    }).join('');
+    els.auditSection.innerHTML =
+      '<div class="section-head"><h2 class="section-title"><span>Cosmos3-Nano Audio-to-Audio Config Audit</span>' +
+      '<span class="badge ' + badgeCls + '">' + escapeHtml(a.statusLabel || 'Source-Verified') + '</span></h2></div>' +
+      '<div class="audit-grid">' +
+        '<div class="audit-kv-card"><div class="audit-kv-title"><span>Model Architecture</span><span class="badge cyan">48 kHz Stereo</span></div><div class="audit-kv-body">' + escapeHtml(a.architecture) + '</div></div>' +
+        '<div class="audit-kv-card"><div class="audit-kv-title"><span>Audio Conditioning Mode Finding</span><span class="badge ' + badgeCls + '">vs2vs / t2vs</span></div><div class="audit-kv-body">' + escapeHtml(a.headline) + '</div></div>' +
+        '<div class="audit-kv-card"><div class="audit-kv-title"><span>Config-Flip A/B Status</span><span class="badge purple">Ablation Gate</span></div><div class="audit-kv-body">' + escapeHtml(a.abFinding) + '</div></div>' +
+      '</div>' +
+      '<div class="table-wrap"><table class="audit-table"><thead><tr><th>Checkpoint</th><th>Loaded Weights</th><th>sound_generation_mode</th><th>condition_frame_indexes_sound</th><th>normalize_volume</th>' +
+      (hasExtra ? '<th>Inference / Codec Details</th>' : '') + '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+  }
+
+  function getSelectedScenario() {
+    if (!state.genav5 || !state.genav5.scenarios.length) return null;
+    const found = state.genav5.scenarios.find(function (s) { return s.domain === state.selectedDomain; });
+    if (found) return found;
+    state.selectedDomain = state.genav5.scenarios[0].domain;
+    return state.genav5.scenarios[0];
+  }
+
+  function getActiveSlice(sc) {
+    if (!sc) return null;
+    const sk = String(state.seed || '42');
+    const base = (sc.seeds && sc.seeds[sk]) || (sc.seeds && sc.seeds[Object.keys(sc.seeds)[0]]) || null;
+    if (state.config !== 'default' && sc.ab_configs && sc.ab_configs[state.config]) {
+      const ab = sc.ab_configs[state.config];
+      const merged = Object.assign({}, ab.arm_media || {});
+      if (!merged.GT && base && base.arm_media && base.arm_media.GT) merged.GT = base.arm_media.GT;
+      if (!merged['AVAE-Oracle'] && base && base.arm_media && base.arm_media['AVAE-Oracle']) merged['AVAE-Oracle'] = base.arm_media['AVAE-Oracle'];
+      return { isAb: true, configLabel: ab.label || state.config, seedLabel: String(ab.seed || '42'), panel_order: Array.isArray(ab.panel_order) ? ab.panel_order.slice() : null, side_by_side_mp4: ab.side_by_side_mp4 || null, diagnostic_png: ab.diagnostic_png || null, arm_media: merged, av_metrics: ab.av_metrics || {} };
+    }
+    if (!base) return null;
+    return { isAb: false, configLabel: 'Default (vs2vs)', seedLabel: sk, panel_order: null, side_by_side_mp4: base.side_by_side_mp4 || sc.side_by_side_mp4 || null, diagnostic_png: base.diagnostic_png || sc.diagnostic_png || null, arm_media: base.arm_media || {}, av_metrics: base.av_metrics || {} };
+  }
+
+  function getPanelOrder(slice) {
+    if (!slice || !slice.arm_media) return GENAV5_DEFAULT_PANEL_ORDER.slice();
+    if (Array.isArray(slice.panel_order) && slice.panel_order.length) {
+      return slice.panel_order.filter(function (k) { return k !== 'AVAE-Oracle'; });
+    }
+    const keys = Object.keys(slice.arm_media).filter(function (k) { return k !== 'AVAE-Oracle' && slice.arm_media[k] && slice.arm_media[k].mp4; });
+    if (!slice.isAb) {
+      const ord = GENAV5_DEFAULT_PANEL_ORDER.slice();
+      keys.forEach(function (k) { if (ord.indexOf(k) === -1) ord.push(k); });
+      return ord;
+    }
+    const ord = [];
+    if (keys.indexOf('GT') !== -1) ord.push('GT');
+    GENAV5_DEFAULT_PANEL_ORDER.forEach(function (k) { if (k !== 'GT' && keys.indexOf(k) !== -1) ord.push(k); });
+    keys.forEach(function (k) { if (ord.indexOf(k) === -1) ord.push(k); });
+    return ord.length ? ord : GENAV5_DEFAULT_PANEL_ORDER.slice();
+  }
+
+  function stopPlayback() {
+    state.isPlaying = false;
+    if (state.rafId !== null) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+    Object.values(state.videos).forEach(function (v) { try { v.pause(); } catch (_e) {} });
+    els.playPauseBtn.textContent = '▶ Play';
+  }
+
+  function getMasterVideo() {
+    if (state.soloAudio && state.videos[state.soloAudio]) return state.videos[state.soloAudio];
+    for (let i = 0; i < state.activePanelOrder.length; i++) {
+      if (state.videos[state.activePanelOrder[i]]) return state.videos[state.activePanelOrder[i]];
+    }
+    return null;
+  }
+
+  function applyAudioSolo() {
+    state.activePanelOrder.forEach(function (label) {
+      const v = state.videos[label];
+      if (v) v.muted = (state.soloAudio !== label);
+      const pEl = els.panelGrid.querySelector('.panel[data-arm="' + label + '"]');
+      if (pEl) pEl.classList.toggle('audio-active', state.soloAudio === label && !!v);
+      const btn = els.panelGrid.querySelector('.panel-solo-btn[data-arm="' + label + '"]');
+      if (btn) {
+        const act = state.soloAudio === label && !!v;
+        btn.classList.toggle('solo-active', act);
+        btn.textContent = act ? '🔊 Solo' : '🔇 Audio';
+      }
+    });
+    els.soloBar.querySelectorAll('button[data-solo]').forEach(function (b) {
+      b.classList.toggle('solo-active', b.getAttribute('data-solo') === (state.soloAudio || 'NONE'));
+    });
+  }
+
+  function setSoloAudio(label) {
+    if (label !== null && !state.videos[label]) return;
+    state.soloAudio = label;
+    applyAudioSolo();
+  }
+
+  function updateTimelineUI(forceTime) {
+    const sc = getSelectedScenario();
+    const master = getMasterVideo();
+    const fallbackDur = sc && sc.fps && sc.frames ? (sc.frames / sc.fps) : 0;
+    const dur = (master && Number.isFinite(master.duration) && master.duration > 0) ? master.duration : fallbackDur;
+    const cur = typeof forceTime === 'number' ? forceTime : (master ? master.currentTime : 0);
+    const pct = dur > 0 ? Math.max(0, Math.min(1, cur / dur)) : 0;
+    if (!state.scrubbing) els.scrubber.value = String(Math.round(pct * 1000));
+    els.scrubProgress.style.width = (pct * 100).toFixed(2) + '%';
+    els.timeReadout.textContent = cur.toFixed(2) + 's / ' + dur.toFixed(2) + 's';
+    const obsSec = sc && sc.fps ? Number(sc.observed_frames || 0) / Number(sc.fps) : 0;
+    const isObs = cur < obsSec - 0.01;
+    els.phasePill.className = 'phase-pill ' + (isObs ? 'obs' : 'gen');
+    els.phasePill.textContent = isObs ? 'OBS PREFIX' : 'GEN FUTURE';
+    els.panelGrid.querySelectorAll('.video-phase-chip').forEach(function (chip) {
+      chip.className = 'video-phase-chip ' + (isObs ? 'obs' : 'gen');
+      chip.textContent = isObs ? 'OBS' : 'GEN';
+    });
+  }
+
+  function seekAll(targetSec) {
+    const t = Math.max(0, Number(targetSec) || 0);
+    Object.values(state.videos).forEach(function (v) {
+      if (v.readyState >= 1) {
+        const c = Number.isFinite(v.duration) ? Math.min(t, Math.max(0, v.duration - 0.01)) : t;
+        try { v.currentTime = c; } catch (_e) {}
+      }
+    });
+    updateTimelineUI(t);
+  }
+
+  function syncLoop() {
+    if (!state.isPlaying) return;
+    const master = getMasterVideo();
+    if (master) {
+      const t = master.currentTime;
+      const dur = Number.isFinite(master.duration) ? master.duration : 0;
+      if (master.ended || (dur > 0 && t >= dur - 0.02)) {
+        if (state.loop) {
+          seekAll(0);
+          Object.values(state.videos).forEach(function (v) { v.playbackRate = state.speed; v.play().catch(function () {}); });
+        } else {
+          stopPlayback();
+          updateTimelineUI(dur);
+          return;
+        }
+      } else {
+        Object.values(state.videos).forEach(function (v) {
+          if (v === master) return;
+          if (v.readyState >= 2) {
+            if (Math.abs(v.currentTime - t) > 0.045) { try { v.currentTime = t; } catch (_e) {} }
+            if (v.paused && !master.paused) { v.playbackRate = state.speed; v.play().catch(function () {}); }
+          }
+        });
+      }
+      updateTimelineUI(master.currentTime);
+    }
+    state.rafId = requestAnimationFrame(syncLoop);
+  }
+
+  function togglePlay() {
+    const vids = Object.values(state.videos);
+    if (!vids.length) return;
+    if (state.isPlaying) { stopPlayback(); return; }
+    const master = getMasterVideo();
+    if (master && Number.isFinite(master.duration) && master.currentTime >= master.duration - 0.04) seekAll(0);
+    state.isPlaying = true;
+    els.playPauseBtn.textContent = '⏸ Pause';
+    applyAudioSolo();
+    vids.forEach(function (v) { v.playbackRate = state.speed; v.play().catch(function () {}); });
+    state.rafId = requestAnimationFrame(syncLoop);
+  }
+
+  function renderSelector() {
+    const g5 = state.genav5;
+    els.clipCountBadge.textContent = g5.scenarios.length + ' domain' + (g5.scenarios.length === 1 ? '' : 's') + ' · ' + g5.seeds.length + ' seed' + (g5.seeds.length === 1 ? '' : 's');
+    els.seedToggle.innerHTML = '';
+    g5.seeds.forEach(function (sk) {
+      const btn = document.createElement('button');
+      btn.textContent = 'Seed ' + sk;
+      btn.className = (state.config === 'default' && state.seed === sk) ? 'active' : '';
+      btn.disabled = state.config !== 'default';
+      btn.addEventListener('click', function () { stopPlayback(); state.seed = sk; state.config = 'default'; renderSelector(); renderStage(); });
+      els.seedToggle.appendChild(btn);
+    });
+
+    els.configToggle.innerHTML = '';
+    const defBtn = document.createElement('button');
+    defBtn.textContent = 'Default (vs2vs)';
+    defBtn.className = state.config === 'default' ? 'active' : '';
+    defBtn.addEventListener('click', function () { stopPlayback(); state.config = 'default'; renderSelector(); renderStage(); });
+    els.configToggle.appendChild(defBtn);
+    (g5.ab_configs_list || []).forEach(function (cfg) {
+      const btn = document.createElement('button');
+      btn.textContent = cfg.label || cfg.id;
+      btn.title = cfg.description || '';
+      btn.className = state.config === cfg.id ? 'active' : '';
+      btn.addEventListener('click', function () { stopPlayback(); state.config = cfg.id; renderSelector(); renderStage(); });
+      els.configToggle.appendChild(btn);
+    });
+
+    const selected = getSelectedScenario();
+    els.domainStrip.innerHTML = '';
+    g5.scenarios.forEach(function (sc) {
+      const dMeta = DOMAIN_META[sc.domain] || { label: sc.domain, short: sc.domain, badgeCls: 'muted', color: '#94a3b8' };
+      const card = document.createElement('div');
+      card.className = 'clip-card' + (selected && selected.domain === sc.domain ? ' selected' : '');
+      const fps = Number(sc.fps) || 15;
+      const obsSec = (Number(sc.observed_frames) || 0) / fps;
+      const genSec = Math.max(0, ((Number(sc.frames) || 0) - (Number(sc.observed_frames) || 0)) / fps);
+      let inDomBadge = '<span class="indomain-pill ood">Zero-Shot / OOD</span>';
+      if (sc.domain === 'epic-kitchens') inDomBadge = '<span class="indomain-pill epic">In-Domain: EPIC-20k</span>';
+      const provBadge = (sc.provenance && sc.provenance.cc_safe) ? '<span class="badge green" style="font-size:10px;padding:1px 6px;">CC BY-NC 4.0</span>' : '';
+      card.innerHTML =
+        '<div class="clip-thumb-wrap">' +
+          (sc.poster_png ? '<img src="' + encodeURI(sc.poster_png) + '" alt="' + escapeHtml(dMeta.label) + '" loading="lazy" />' : '') +
+          '<span class="clip-idx-tag" style="border-color:' + dMeta.color + ';color:' + dMeta.color + ';">' + escapeHtml(dMeta.short) + '</span>' +
+          '<span class="clip-dur-tag">OBS ' + obsSec.toFixed(2) + 's &rarr; +' + genSec.toFixed(2) + 's</span>' +
+        '</div>' +
+        '<div class="clip-body">' +
+          '<div class="clip-text">' + escapeHtml(sc.label ? (sc.label + ' — ' + sc.text) : (sc.text || dMeta.label)) + '</div>' +
+          '<div class="badge-row" style="margin-top:3px;">' + inDomBadge + provBadge + '</div>' +
+          '<div class="clip-meta"><span class="badge ' + dMeta.badgeCls + '">' + escapeHtml(dMeta.label) + '</span><span>' + (sc.frames || '?') + 'f @ ' + fps.toFixed(1) + 'fps</span></div>' +
+        '</div>';
+      card.addEventListener('click', function () { stopPlayback(); state.selectedDomain = sc.domain; renderSelector(); renderStage(); });
+      els.domainStrip.appendChild(card);
+    });
+  }
+
+  function renderStage() {
+    stopPlayback();
+    state.videos = {};
+    const sc = getSelectedScenario();
+    const slice = getActiveSlice(sc);
+    const isSbs = state.viewMode === 'sbs';
+    els.panelsView.style.display = isSbs ? 'none' : 'block';
+    els.sbsView.style.display = isSbs ? 'block' : 'none';
+    els.viewModeToggle.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-view') === state.viewMode); });
+    if (!sc || !slice) return;
+
+    const dMeta = DOMAIN_META[sc.domain] || { label: sc.domain, badgeCls: 'muted' };
+    const fps = Number(sc.fps) || 15;
+    const obsSec = Number(sc.observed_frames || 0) / fps;
+    const totalSec = Number(sc.frames || 0) / fps;
+    const genSec = Math.max(0, totalSec - obsSec);
+    const splitPct = (Math.max(0.02, Math.min(0.95, Number(sc.observed_frames || 0) / Math.max(1, Number(sc.frames || 1)))) * 100).toFixed(2) + '%';
+
+    els.stageTitle.textContent = dMeta.label + ' (#' + sc.index_tag + ') — ' + (sc.label && sc.label !== sc.text ? (sc.label + ' · ' + sc.text) : (sc.text || dMeta.label));
+    let inDomHtml = '<span class="indomain-pill ood">Zero-Shot / OOD</span>';
+    if (sc.domain === 'epic-kitchens') inDomHtml = '<span class="indomain-pill epic">In-Domain for EPIC-20k</span>';
+    const provHtml = sc.provenance ? '<span class="prov-pill">Provenance: ' + escapeHtml(sc.provenance.source_type || 'Verified GT') + (sc.provenance.license ? ' · ' + escapeHtml(sc.provenance.license) : '') + '</span>' : '';
+    els.stageMeta.innerHTML = '<span class="badge ' + dMeta.badgeCls + '">' + escapeHtml(dMeta.label) + '</span>' + inDomHtml + provHtml +
+      '<span class="badge cyan">Seed ' + escapeHtml(slice.seedLabel) + '</span>' +
+      (slice.isAb ? '<span class="badge amber">Config: ' + escapeHtml(slice.configLabel) + '</span>' : '') +
+      '<span>Frames: ' + sc.observed_frames + ' obs &rarr; ' + (sc.frames - sc.observed_frames) + ' gen (' + sc.frames + 'f @ ' + fps.toFixed(1) + ' fps)</span>' +
+      '<span>Duration: ' + obsSec.toFixed(2) + 's + ' + genSec.toFixed(2) + 's = ' + totalSec.toFixed(2) + 's</span>';
+
+    els.splitMarker.style.left = splitPct;
+    els.splitLabel.style.left = splitPct;
+    els.splitLabel.textContent = 'OBS ' + obsSec.toFixed(2) + 's → GEN';
+    els.obsZone.style.width = splitPct;
+    els.genZone.style.left = splitPct;
+    if (typeof sc.onset_rel_seconds === 'number' && totalSec > 0) {
+      const onsetPct = (Math.max(0.02, Math.min(0.98, sc.onset_rel_seconds / totalSec)) * 100).toFixed(2) + '%';
+      els.onsetMarker.style.display = 'block'; els.onsetMarker.style.left = onsetPct;
+      els.onsetLabel.style.display = 'block'; els.onsetLabel.style.left = onsetPct;
+      els.onsetLabel.textContent = 'Onset ' + sc.onset_rel_seconds.toFixed(2) + 's';
+    } else {
+      els.onsetMarker.style.display = 'none'; els.onsetLabel.style.display = 'none';
+    }
+
+    const order = getPanelOrder(slice);
+    state.activePanelOrder = order;
+    els.soloBar.innerHTML = '<span class="solo-label">Solo 48 kHz Audio:</span>';
+    order.forEach(function (label, idx) {
+      const meta = getArmMeta(label);
+      const media = slice.arm_media && slice.arm_media[label];
+      const btn = document.createElement('button');
+      btn.className = 'btn small'; btn.setAttribute('data-solo', label); btn.disabled = !(media && media.mp4);
+      btn.innerHTML = '🔊 ' + escapeHtml(meta.title) + (idx < 4 ? ' <span class="kbd">' + (idx + 1) + '</span>' : '');
+      btn.addEventListener('click', function () { setSoloAudio(label); });
+      els.soloBar.appendChild(btn);
+    });
+    const muteBtn = document.createElement('button');
+    muteBtn.className = 'btn small'; muteBtn.setAttribute('data-solo', 'NONE');
+    muteBtn.innerHTML = '🔇 Mute All <span class="kbd">M</span>';
+    muteBtn.addEventListener('click', function () { setSoloAudio(null); });
+    els.soloBar.appendChild(muteBtn);
+
+    els.panelGrid.innerHTML = '';
+    els.panelGrid.style.gridTemplateColumns = order.length <= 4 ? '' : 'repeat(' + order.length + ', minmax(0, 1fr))';
+    let firstAvail = null;
+    order.forEach(function (label) {
+      const meta = getArmMeta(label);
+      const media = slice.arm_media && slice.arm_media[label];
+      const hasMp4 = !!(media && media.mp4);
+      const hasWav = !!(media && media.wav);
+      if (hasMp4 && !firstAvail) firstAvail = label;
+      const isInDom = (sc.in_domain_arms || []).indexOf(label) !== -1 || meta.inDomain === sc.domain;
+      const panel = document.createElement('div');
+      panel.className = 'panel'; panel.setAttribute('data-arm', label);
+      const head = document.createElement('div');
+      head.className = 'panel-head';
+      head.innerHTML = '<div class="panel-title-block"><div class="panel-title">' + escapeHtml(meta.title) +
+        (isInDom ? ' <span class="badge green" style="font-size:9.5px;padding:1px 6px;">IN-DOMAIN</span>' : '') +
+        '</div><div class="panel-sub">' + escapeHtml(meta.subtitle) + '</div></div>';
+      const soloBtn = document.createElement('button');
+      soloBtn.className = 'btn small panel-solo-btn'; soloBtn.setAttribute('data-arm', label);
+      soloBtn.disabled = !hasMp4; soloBtn.textContent = '🔇 Audio';
+      soloBtn.addEventListener('click', function () { setSoloAudio(label); });
+      head.appendChild(soloBtn); panel.appendChild(head);
+
+      if (hasMp4) {
+        const vbox = document.createElement('div'); vbox.className = 'video-box';
+        const video = document.createElement('video');
+        video.src = encodeURI(media.mp4); video.playsInline = true; video.preload = 'auto'; video.muted = true;
+        video.addEventListener('loadedmetadata', function () { updateTimelineUI(); });
+        video.addEventListener('click', function () { setSoloAudio(label); });
+        state.videos[label] = video; vbox.appendChild(video);
+        const chip = document.createElement('div'); chip.className = 'video-phase-chip obs'; chip.textContent = 'OBS';
+        vbox.appendChild(chip); panel.appendChild(vbox);
+
+        const foot = document.createElement('div'); foot.className = 'panel-foot';
+        const ex = slice.av_metrics && slice.av_metrics[label];
+        if (ex && label !== 'GT') {
+          const cdiv = document.createElement('div'); cdiv.className = 'clip-metric-chips';
+          cdiv.innerHTML = '<span class="mchip">PSNR ' + fmtNum(ex.future_video_psnr_db, 1) + 'dB</span>' +
+            '<span class="mchip">RMS ' + fmtNum(ex.future_audio_abs_rms_error_db, 1) + 'dB</span>' +
+            '<span class="mchip">HiBand ' + fmtNum(ex.high_band_8_24khz_error_db, 1) + 'dB</span>' +
+            '<span class="mchip">PCEN ' + fmtNum(ex.pcen_envelope_corr, 2) + '</span>';
+          foot.appendChild(cdiv);
+        }
+        if (hasWav) {
+          const audio = document.createElement('audio');
+          audio.className = 'wav-player'; audio.controls = true; audio.preload = 'none'; audio.src = encodeURI(media.wav);
+          foot.appendChild(audio);
+        }
+        const dl = document.createElement('div'); dl.className = 'dl-row';
+        dl.innerHTML = '<span class="badge ' + meta.badge.cls + '">' + escapeHtml(meta.badge.text) + '</span>' +
+          '<div class="dl-links"><a href="' + encodeURI(media.mp4) + '" download>MP4</a>' +
+          (hasWav ? '<a href="' + encodeURI(media.wav) + '" download>WAV</a>' : '') + '</div>';
+        foot.appendChild(dl); panel.appendChild(foot);
+      } else {
+        const ph = document.createElement('div'); ph.className = 'placeholder-box';
+        ph.innerHTML = '<div style="font-size:12px;color:var(--text-dim);">Media unavailable</div>';
+        panel.appendChild(ph);
+      }
+      els.panelGrid.appendChild(panel);
+    });
+
+    if (state.soloAudio !== null && !state.videos[state.soloAudio]) state.soloAudio = firstAvail;
+    applyAudioSolo();
+    updateTimelineUI(0);
+
+    els.sbsContainer.innerHTML = '';
+    if (slice.side_by_side_mp4) {
+      const sbsVid = document.createElement('video');
+      sbsVid.className = 'sbs-video'; sbsVid.controls = true; sbsVid.loop = true; sbsVid.playsInline = true;
+      if (sc.poster_png) sbsVid.poster = encodeURI(sc.poster_png);
+      sbsVid.src = encodeURI(slice.side_by_side_mp4);
+      els.sbsContainer.appendChild(sbsVid);
+      const sbsBar = document.createElement('div');
+      sbsBar.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+      sbsBar.innerHTML = '<a class="btn small" href="' + encodeURI(slice.side_by_side_mp4) + '" download>⬇ Download 4-Panel Compare MP4</a>' +
+        (sc.poster_png ? '<a class="btn small" href="' + encodeURI(sc.poster_png) + '" download>⬇ Download Poster PNG</a>' : '');
+      els.sbsContainer.appendChild(sbsBar);
+    } else {
+      els.sbsContainer.innerHTML = '<div class="empty-state">Rendered 4-panel compare MP4 not available.</div>';
+    }
+
+    const oracleWav = slice.arm_media && slice.arm_media['AVAE-Oracle'] && slice.arm_media['AVAE-Oracle'].wav;
+    if (slice.diagnostic_png || oracleWav) {
+      els.diagWrap.style.display = 'block';
+      els.diagWrap.innerHTML =
+        '<div class="section-head" style="margin-bottom:10px;"><h3 class="section-title" style="font-size:14px;">48 kHz Log-Mel &amp; Causal PCEN Acoustic Diagnostic Spectrogram <span class="badge cyan">Seed ' + escapeHtml(slice.seedLabel) + (slice.isAb ? ' · ' + escapeHtml(slice.configLabel) : '') + '</span></h3>' +
+        (slice.diagnostic_png ? '<a class="btn small" href="' + encodeURI(slice.diagnostic_png) + '" download>⬇ Diagnostic PNG</a>' : '') + '</div>' +
+        (oracleWav ? '<div class="eat-bar-row" style="margin-bottom:10px;"><div class="eat-bar-top"><span style="color:#22d3ee;">AVAE-Oracle (48 kHz Stereo Codec Ceiling)</span><a href="' + encodeURI(oracleWav) + '" download style="color:var(--accent);font-family:var(--mono);font-size:11px;text-decoration:none;">WAV</a></div><audio class="wav-player" controls preload="none" src="' + encodeURI(oracleWav) + '"></audio></div>' : '') +
+        (slice.diagnostic_png ? '<div class="diag-img-box"><a href="' + encodeURI(slice.diagnostic_png) + '" target="_blank" rel="noopener"><img src="' + encodeURI(slice.diagnostic_png) + '" alt="Spectrogram" /></a></div>' : '');
+    } else {
+      els.diagWrap.style.display = 'none';
+    }
+  }
+
+  function computeFallbackMetrics(armLabel, domainKey) {
+    const rows = [];
+    (state.genav5.scenarios || []).forEach(function (sc) {
+      if (domainKey !== 'overall' && sc.domain !== domainKey) return;
+      Object.keys(sc.seeds || {}).forEach(function (sk) {
+        const m = sc.seeds[sk] && sc.seeds[sk].av_metrics && sc.seeds[sk].av_metrics[armLabel];
+        if (m) rows.push(m);
+      });
+      Object.keys(sc.ab_configs || {}).forEach(function (cid) {
+        const ab = sc.ab_configs[cid];
+        const m = ab && ab.av_metrics && (ab.av_metrics[armLabel] || (cid === armLabel ? ab.av_metrics['Pretrained-0'] : null));
+        if (m) rows.push(m);
+      });
+    });
+    if (!rows.length) return null;
+    const out = {};
+    METRIC_DEFS.forEach(function (md) {
+      let s = 0, c = 0;
+      rows.forEach(function (r) { if (typeof r[md.key] === 'number' && Number.isFinite(r[md.key])) { s += r[md.key]; c += 1; } });
+      if (c > 0) out[md.key] = s / c;
+    });
+    return Object.keys(out).length ? out : null;
+  }
+
+  function renderMetricsTable() {
+    const g5 = state.genav5;
+    const present = g5.scenarios.map(function (s) { return s.domain; });
+    const choices = present.length > 1 ? ['overall'].concat(GENAV5_DOMAIN_ORDER.filter(function (d) { return present.indexOf(d) !== -1; })) : present;
+    if (choices.indexOf(state.metricsDomain) === -1) state.metricsDomain = choices[0];
+
+    els.metricsDomainToggle.innerHTML = '';
+    choices.forEach(function (d) {
+      const b = document.createElement('button');
+      b.className = state.metricsDomain === d ? 'active' : '';
+      b.textContent = d === 'overall' ? 'All ' + present.length : (DOMAIN_META[d] ? DOMAIN_META[d].short : d);
+      b.addEventListener('click', function () { state.metricsDomain = d; renderMetricsTable(); });
+      els.metricsDomainToggle.appendChild(b);
+    });
+
+    const dSlice = state.metricsDomain;
+    els.metricsScopeBadge.textContent = dSlice === 'overall'
+      ? 'Pooled Mean (n=1/domain × ' + g5.seeds.length + ' seeds)'
+      : (DOMAIN_META[dSlice] ? DOMAIN_META[dSlice].label : dSlice) + ' (n=1 clip, anecdotal)';
+
+    const avMap = g5.av_metrics_by_arm || {};
+    const armOrder = [];
+    if (avMap['AVAE-Oracle']) armOrder.push('AVAE-Oracle');
+    const rawIds = Array.isArray(g5.arm_ids) && g5.arm_ids.length ? g5.arm_ids : ['Pretrained-0', 'Pretrained-0 (v2av)', 'EPIC-20k', 'Ego4D-1250'];
+    rawIds.forEach(function (a) { if (a && a !== 'GT' && armOrder.indexOf(a) === -1) armOrder.push(a); });
+    Object.keys(avMap).forEach(function (a) { if (a !== 'GT' && armOrder.indexOf(a) === -1) armOrder.push(a); });
+
+    function getBlk(arm) {
+      return (avMap[arm] && avMap[arm][dSlice]) || computeFallbackMetrics(arm, dSlice);
+    }
+    function getMetricVal(blk, key) {
+      if (!blk) return null;
+      if (typeof blk[key] === 'number' && Number.isFinite(blk[key])) return blk[key];
+      const mk = 'mean_' + key;
+      if (typeof blk[mk] === 'number' && Number.isFinite(blk[mk])) return blk[mk];
+      return null;
+    }
+    const bestVal = {};
+    METRIC_DEFS.forEach(function (m) {
+      let best = null;
+      armOrder.forEach(function (arm) {
+        if (arm === 'AVAE-Oracle') return;
+        const blk = getBlk(arm); const v = getMetricVal(blk, m.key);
+        if (v === null) return;
+        if (best === null || (m.dir < 0 ? v < best : v > best)) best = v;
+      });
+      bestVal[m.key] = best;
+    });
+
+    els.metricsBody.innerHTML = '';
+    armOrder.forEach(function (arm) {
+      const meta = getArmMeta(arm);
+      const blk = getBlk(arm);
+      const tr = document.createElement('tr');
+      if (arm === 'Pretrained-0' || arm === 'AVAE-Oracle') tr.className = 'row-ref';
+      const isInDom = (dSlice === 'epic-kitchens' && arm === 'EPIC-20k');
+      const td0 = document.createElement('td');
+      td0.innerHTML = '<div class="arm-cell"><div class="arm-name-row"><span>' + escapeHtml(meta.title) + '</span><span class="badge ' + meta.badge.cls + '">' + escapeHtml(meta.badge.text) + '</span>' + (isInDom ? '<span class="badge green">In-Domain</span>' : '') + '</div><div class="arm-sub">' + escapeHtml(meta.subtitle) + '</div></div>';
+      tr.appendChild(td0);
+      if (!blk) {
+        const td = document.createElement('td'); td.colSpan = METRIC_DEFS.length; td.style.textAlign = 'left';
+        td.innerHTML = '<span class="badge muted">No score slice</span>'; tr.appendChild(td);
+      } else {
+        METRIC_DEFS.forEach(function (m) {
+          const td = document.createElement('td'); const v = getMetricVal(blk, m.key);
+          const isBest = arm !== 'AVAE-Oracle' && v !== null && bestVal[m.key] !== null && Math.abs(v - bestVal[m.key]) < 1e-12;
+          td.innerHTML = '<span class="val-num' + (isBest ? ' val-best' : '') + '">' + fmtNum(v, m.digits) + '</span>';
+          tr.appendChild(td);
+        });
+      }
+      els.metricsBody.appendChild(tr);
+    });
+  }
+
+  async function init() {
+    try {
+      const res = await fetch('./genav5_summary.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const raw = await res.json();
+      state.genav5 = normalizeSummary(raw);
+      if (state.genav5.seeds.length) state.seed = state.genav5.seeds[0];
+      if (state.genav5.scenarios.length) state.selectedDomain = state.genav5.scenarios[0].domain;
+      els.statusBadge.className = 'badge green';
+      els.statusBadge.textContent = state.genav5.scenarios.length + ' domain' + (state.genav5.scenarios.length === 1 ? '' : 's') + ' · ' + state.genav5.seeds.length + ' seed' + (state.genav5.seeds.length === 1 ? '' : 's');
+      renderAuditCard();
+      els.contentRoot.style.display = 'block';
+      renderSelector();
+      renderStage();
+      renderMetricsTable();
+    } catch (err) {
+      renderAuditCard();
+      els.statusBadge.className = 'badge rose';
+      els.statusBadge.textContent = 'Load Error';
+      els.errorBox.style.display = 'block';
+      els.errorBox.textContent = 'Could not load ./genav5_summary.json: ' + err.message;
+    }
+  }
+
+  els.viewModeToggle.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { state.viewMode = b.getAttribute('data-view'); renderStage(); }); });
+  els.playPauseBtn.addEventListener('click', togglePlay);
+  els.restartBtn.addEventListener('click', function () { seekAll(0); if (!state.isPlaying) togglePlay(); });
+  els.loopBtn.addEventListener('click', function () { state.loop = !state.loop; els.loopBtn.classList.toggle('active', state.loop); els.loopBtn.textContent = '🔁 Loop: ' + (state.loop ? 'ON' : 'OFF'); });
+  els.speedToggle.querySelectorAll('button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.speed = Number(btn.getAttribute('data-speed')) || 1.0;
+      els.speedToggle.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      Object.values(state.videos).forEach(function (v) { v.playbackRate = state.speed; });
+    });
+  });
+  els.scrubber.addEventListener('input', function () {
+    state.scrubbing = true;
+    const master = getMasterVideo(); const sc = getSelectedScenario();
+    const dur = (master && Number.isFinite(master.duration) && master.duration > 0) ? master.duration : (sc && sc.fps && sc.frames ? sc.frames / sc.fps : 0);
+    seekAll((Number(els.scrubber.value) / 1000) * dur);
+  });
+  els.scrubber.addEventListener('change', function () { state.scrubbing = false; });
+  window.addEventListener('keydown', function (ev) {
+    if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+    if (ev.code === 'Space') { ev.preventDefault(); if (state.viewMode === 'panels') togglePlay(); }
+    else if (ev.key === 'r' || ev.key === 'R') { if (state.viewMode === 'panels') seekAll(0); }
+    else if (ev.key === 'm' || ev.key === 'M') { setSoloAudio(null); }
+    else if (ev.key >= '1' && ev.key <= '4') { const idx = Number(ev.key) - 1; if (state.activePanelOrder[idx]) setSoloAudio(state.activePanelOrder[idx]); }
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>
