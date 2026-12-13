@@ -1,0 +1,1832 @@
+{
+  "schema_version": "epic_kitchens_showcase_v2",
+  "subset_mode": "cc_by_nc_4_0_epic_kitchens_100_only",
+  "license": {
+    "dataset": "EPIC-KITCHENS-100",
+    "citation": "Damen et al., \"Rescaling Egocentric Vision: Collection, Pipeline and Challenges for EPIC-KITCHENS-100\", IJCV 2022",
+    "license_name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "modifications_notice": "All generated clips are model-generated audio-visual continuations conditioned on cropped/resampled (512x512 RGB, 48 kHz stereo) EPIC-KITCHENS-100 source segments."
+  },
+  "counts": {
+    "total_unique_scenarios": 11,
+    "unique_recordings": 10,
+    "hero_scenarios": 1,
+    "sst4_epic_new_scenarios": 4,
+    "sst4_epic_total_including_p04_30": 5,
+    "epic_eval64_showcased_clips": 6,
+    "epic_eval64_total_scored_clips": 64,
+    "epic_eval64_unique_recordings": 28
+  },
+  "split_verification": {
+    "epic20k_train_clips": 20000,
+    "epic20k_train_recordings": 223,
+    "epic56k_train_clips": 56528,
+    "epic56k_train_recordings": 494,
+    "recording_overlap_with_epic20k_train": 0,
+    "recording_overlap_with_epic56k_train": 0,
+    "note": "All 11 showcased scenarios (10 unique recordings) and all 64 EPIC-eval64 clips (28 unique recordings) are verified 0-overlap (recording-disjoint) with both EPIC-20k (223 train recordings) and EPIC-56k (494 train recordings). Participants P01\u2013P08 appear in separate training recordings of EPIC-KITCHENS-100; Ego4D-1250 and Pretrained-0 are evaluated zero-shot / cross-domain on all EPIC clips."
+  },
+  "sections": {
+    "hero": {
+      "title": "Hero Conditioning & Zero-Shot Ablation (P04_30)",
+      "models": [
+        "GT",
+        "Pretrained-0",
+        "Pretrained-0 (v2av)",
+        "EPIC-20k",
+        "EPIC-1250",
+        "Ego4D-1250",
+        "AVAE-Oracle"
+      ],
+      "seeds": [
+        "42",
+        "43"
+      ],
+      "ab_config_meta": {
+        "pretrained0_v2av": {
+          "arm_id": "Pretrained-0 (v2av)",
+          "label": "Pretrained-0 (v2av, condition_frame_indexes_sound=[])",
+          "description": "Native released Cosmos3-Nano video2video + enable_sound=True conditioning mode (condition_frame_indexes_sound=[], no input audio prefix tokens, seed=42), directly compared against vs2vs audio-prefix conditioning.",
+          "seed": 42,
+          "panel_order": [
+            "GT",
+            "Pretrained-0 (v2av)",
+            "EPIC-20k",
+            "Ego4D-1250"
+          ]
+        },
+        "sst4_epic1250": {
+          "id": "sst4_epic1250",
+          "label": "EPIC-1250 3-Arm View (SST4)",
+          "description": "Matched 3-arm fine-tune comparison on P04_30 (close container) adding EPIC-1250 (56k EPIC-KITCHENS-100 clips, 494 train recordings, recording-disjoint from P04_30) alongside EPIC-20k, Ego4D-1250, and AVAE-Oracle.",
+          "seed": "SST4",
+          "panel_order": [
+            "GT",
+            "EPIC-20k",
+            "EPIC-1250",
+            "Ego4D-1250"
+          ]
+        }
+      },
+      "scenario": {
+        "id": "hero_01_p04_30",
+        "index": 1,
+        "index_tag": "01",
+        "recording": "P04_30",
+        "participant": "P04",
+        "label": "close container",
+        "text": "close container",
+        "fps": 29.97,
+        "frames": 65,
+        "observed_frames": 17,
+        "observed_seconds": 0.5672,
+        "duration_seconds": 2.1688,
+        "onset_rel_seconds": 0.9,
+        "recording_disjoint_epic20k": true,
+        "recording_disjoint_epic56k": true,
+        "in_domain_arms": [
+          "EPIC-20k",
+          "EPIC-1250"
+        ],
+        "poster_png": "side_by_side/01_epic_kitchens_close_container_poster.png",
+        "seeds": {
+          "42": {
+            "side_by_side_mp4": "side_by_side/01_epic_kitchens_close_container_s42_compare.mp4",
+            "diagnostic_png": "diagnostics/01_epic_kitchens_close_container_s42_diag.png",
+            "arm_media": {
+              "GT": {
+                "mp4": "clips/01_epic_kitchens_close_container/gt.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/gt.wav"
+              },
+              "AVAE-Oracle": {
+                "wav": "clips/01_epic_kitchens_close_container/avae_oracle.wav"
+              },
+              "Pretrained-0": {
+                "mp4": "clips/01_epic_kitchens_close_container/pretrained0_s42.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/pretrained0_s42.wav"
+              },
+              "EPIC-20k": {
+                "mp4": "clips/01_epic_kitchens_close_container/epic20k_s42.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/epic20k_s42.wav"
+              },
+              "Ego4D-1250": {
+                "mp4": "clips/01_epic_kitchens_close_container/ego4d1250_s42.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/ego4d1250_s42.wav"
+              }
+            },
+            "av_metrics": {
+              "AVAE-Oracle": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.0,
+                "future_video_psnr_db": 100.0,
+                "future_audio_signed_rms_error_db": 2.50417590244615,
+                "future_audio_abs_rms_error_db": 2.50417590244615,
+                "prefix_restored_abs_rms_error_db": 12.0742404963475,
+                "spectral_convergence_2048": 0.7931367665498411,
+                "spectral_convergence_512": 0.7558016556572719,
+                "high_band_8_24khz_error_db": 5.481082122593371,
+                "pcen_envelope_corr": 0.9924515083242418,
+                "pcen_force_log_mae": 0.06163109432585623,
+                "pcen_burst_ratio_pred": 10.563606062574438,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              },
+              "Pretrained-0": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.10117272287607193,
+                "future_video_psnr_db": 15.969965529466975,
+                "future_audio_signed_rms_error_db": 20.431705778433916,
+                "future_audio_abs_rms_error_db": 20.431705778433916,
+                "prefix_restored_abs_rms_error_db": 5.8532895003024095,
+                "spectral_convergence_2048": 12.745528056677049,
+                "spectral_convergence_512": 13.500454546293145,
+                "high_band_8_24khz_error_db": 29.349203307438927,
+                "pcen_envelope_corr": 0.0005119005688326807,
+                "pcen_force_log_mae": 0.1215560827924036,
+                "pcen_burst_ratio_pred": 6.136484495514517,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              },
+              "EPIC-20k": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.09384214133024216,
+                "future_video_psnr_db": 16.29662082189609,
+                "future_audio_signed_rms_error_db": 3.318546058147703,
+                "future_audio_abs_rms_error_db": 3.318546058147703,
+                "prefix_restored_abs_rms_error_db": 11.259869941254657,
+                "spectral_convergence_2048": 1.3917682044563962,
+                "spectral_convergence_512": 1.4061163096196028,
+                "high_band_8_24khz_error_db": 5.06465707796491,
+                "pcen_envelope_corr": 0.3548342633785323,
+                "pcen_force_log_mae": 0.04043803252801581,
+                "pcen_burst_ratio_pred": 7.883462359898829,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              },
+              "Ego4D-1250": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.0998929813504219,
+                "future_video_psnr_db": 16.025250162938132,
+                "future_audio_signed_rms_error_db": 8.1168478776131,
+                "future_audio_abs_rms_error_db": 8.1168478776131,
+                "prefix_restored_abs_rms_error_db": 6.461568576842595,
+                "spectral_convergence_2048": 2.7485329709505315,
+                "spectral_convergence_512": 2.7538509131003215,
+                "high_band_8_24khz_error_db": 3.4549543828751936,
+                "pcen_envelope_corr": 0.09532671074604766,
+                "pcen_force_log_mae": 0.19331601387735686,
+                "pcen_burst_ratio_pred": 7.017057317759662,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              }
+            }
+          },
+          "43": {
+            "side_by_side_mp4": "side_by_side/01_epic_kitchens_close_container_s43_compare.mp4",
+            "diagnostic_png": "diagnostics/01_epic_kitchens_close_container_s43_diag.png",
+            "arm_media": {
+              "GT": {
+                "mp4": "clips/01_epic_kitchens_close_container/gt.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/gt.wav"
+              },
+              "AVAE-Oracle": {
+                "wav": "clips/01_epic_kitchens_close_container/avae_oracle.wav"
+              },
+              "Pretrained-0": {
+                "mp4": "clips/01_epic_kitchens_close_container/pretrained0_s43.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/pretrained0_s43.wav"
+              },
+              "EPIC-20k": {
+                "mp4": "clips/01_epic_kitchens_close_container/epic20k_s43.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/epic20k_s43.wav"
+              },
+              "Ego4D-1250": {
+                "mp4": "clips/01_epic_kitchens_close_container/ego4d1250_s43.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/ego4d1250_s43.wav"
+              }
+            },
+            "av_metrics": {
+              "AVAE-Oracle": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.0,
+                "future_video_psnr_db": 100.0,
+                "future_audio_signed_rms_error_db": 2.50417590244615,
+                "future_audio_abs_rms_error_db": 2.50417590244615,
+                "prefix_restored_abs_rms_error_db": 12.0742404963475,
+                "spectral_convergence_2048": 0.7931367665498411,
+                "spectral_convergence_512": 0.7558016556572719,
+                "high_band_8_24khz_error_db": 5.481082122593371,
+                "pcen_envelope_corr": 0.9924515083242418,
+                "pcen_force_log_mae": 0.06163109432585623,
+                "pcen_burst_ratio_pred": 10.563606062574438,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              },
+              "Pretrained-0": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.10764973610639572,
+                "future_video_psnr_db": 15.700470218008448,
+                "future_audio_signed_rms_error_db": 14.604829064654774,
+                "future_audio_abs_rms_error_db": 14.604829064654774,
+                "prefix_restored_abs_rms_error_db": 0.026412914005348398,
+                "spectral_convergence_2048": 7.2524629508721254,
+                "spectral_convergence_512": 7.67886804583601,
+                "high_band_8_24khz_error_db": 5.425198370843084,
+                "pcen_envelope_corr": -0.046432246056943245,
+                "pcen_force_log_mae": 0.4311848464322081,
+                "pcen_burst_ratio_pred": 4.913207943934427,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              },
+              "EPIC-20k": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.1375127136707306,
+                "future_video_psnr_db": 14.637171388213723,
+                "future_audio_signed_rms_error_db": 2.9293049972680585,
+                "future_audio_abs_rms_error_db": 2.9293049972680585,
+                "prefix_restored_abs_rms_error_db": 11.649111401890089,
+                "spectral_convergence_2048": 1.602932617357869,
+                "spectral_convergence_512": 1.626702961437322,
+                "high_band_8_24khz_error_db": 0.1330011354072802,
+                "pcen_envelope_corr": -0.043457632325370504,
+                "pcen_force_log_mae": 0.11193298536716956,
+                "pcen_burst_ratio_pred": 9.660534623310713,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              },
+              "Ego4D-1250": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.12256863713264465,
+                "future_video_psnr_db": 15.136806342182878,
+                "future_audio_signed_rms_error_db": 1.321012397757194,
+                "future_audio_abs_rms_error_db": 1.321012397757194,
+                "prefix_restored_abs_rms_error_db": 13.257403341817884,
+                "spectral_convergence_2048": 1.428189905710893,
+                "spectral_convergence_512": 1.429393664744905,
+                "high_band_8_24khz_error_db": 22.470912627946312,
+                "pcen_envelope_corr": 0.08404562035388292,
+                "pcen_force_log_mae": 0.2641041783033027,
+                "pcen_burst_ratio_pred": 31.190783607212904,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              }
+            }
+          }
+        },
+        "ab_configs": {
+          "pretrained0_v2av": {
+            "label": "Pretrained-0 (v2av, condition_frame_indexes_sound=[])",
+            "description": "Native released Cosmos3-Nano video2video + enable_sound=True conditioning mode (condition_frame_indexes_sound=[], no input audio prefix tokens, seed=42), directly compared against vs2vs audio-prefix conditioning.",
+            "seed": 42,
+            "panel_order": [
+              "GT",
+              "Pretrained-0 (v2av)",
+              "EPIC-20k",
+              "Ego4D-1250"
+            ],
+            "side_by_side_mp4": "side_by_side/01_epic_kitchens_close_container_ab_v2av_compare.mp4",
+            "diagnostic_png": "diagnostics/01_epic_kitchens_close_container_ab_v2av_diag.png",
+            "arm_media": {
+              "GT": {
+                "mp4": "clips/01_epic_kitchens_close_container/gt.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/gt.wav"
+              },
+              "Pretrained-0": {
+                "mp4": "clips/01_epic_kitchens_close_container/pretrained0_s42.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/pretrained0_s42.wav"
+              },
+              "EPIC-20k": {
+                "mp4": "clips/01_epic_kitchens_close_container/epic20k_s42.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/epic20k_s42.wav"
+              },
+              "Ego4D-1250": {
+                "mp4": "clips/01_epic_kitchens_close_container/ego4d1250_s42.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/ego4d1250_s42.wav"
+              },
+              "Pretrained-0 (v2av)": {
+                "mp4": "clips/01_epic_kitchens_close_container/pretrained0_v2av_s42.mp4",
+                "wav": "clips/01_epic_kitchens_close_container/pretrained0_v2av_s42.wav"
+              }
+            },
+            "av_metrics": {
+              "Pretrained-0 (v2av)": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.09777000546455383,
+                "future_video_psnr_db": 16.118543518696004,
+                "future_audio_signed_rms_error_db": 17.261535470358304,
+                "future_audio_abs_rms_error_db": 17.261535470358304,
+                "prefix_restored_abs_rms_error_db": 2.683119711543913,
+                "spectral_convergence_2048": 7.824965760560034,
+                "spectral_convergence_512": 7.967564576815791,
+                "high_band_8_24khz_error_db": 28.19054867918537,
+                "pcen_envelope_corr": 0.04646074859504207,
+                "pcen_force_log_mae": 0.9201595330655028,
+                "pcen_burst_ratio_pred": 1.16529828927797,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              },
+              "Pretrained-0": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.10117272287607193,
+                "future_video_psnr_db": 15.969965529466975,
+                "future_audio_signed_rms_error_db": 20.431705778433916,
+                "future_audio_abs_rms_error_db": 20.431705778433916,
+                "prefix_restored_abs_rms_error_db": 5.8532895003024095,
+                "spectral_convergence_2048": 12.745528056677049,
+                "spectral_convergence_512": 13.500454546293145,
+                "high_band_8_24khz_error_db": 29.349203307438927,
+                "pcen_envelope_corr": 0.0005119005688326807,
+                "pcen_force_log_mae": 0.1215560827924036,
+                "pcen_burst_ratio_pred": 6.136484495514517,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              },
+              "EPIC-20k": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.09384214133024216,
+                "future_video_psnr_db": 16.29662082189609,
+                "future_audio_signed_rms_error_db": 3.318546058147703,
+                "future_audio_abs_rms_error_db": 3.318546058147703,
+                "prefix_restored_abs_rms_error_db": 11.259869941254657,
+                "spectral_convergence_2048": 1.3917682044563962,
+                "spectral_convergence_512": 1.4061163096196028,
+                "high_band_8_24khz_error_db": 5.06465707796491,
+                "pcen_envelope_corr": 0.3548342633785323,
+                "pcen_force_log_mae": 0.04043803252801581,
+                "pcen_burst_ratio_pred": 7.883462359898829,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              },
+              "Ego4D-1250": {
+                "index": 1,
+                "total_frames": 65,
+                "future_video_mse": 0.0998929813504219,
+                "future_video_psnr_db": 16.025250162938132,
+                "future_audio_signed_rms_error_db": 8.1168478776131,
+                "future_audio_abs_rms_error_db": 8.1168478776131,
+                "prefix_restored_abs_rms_error_db": 6.461568576842595,
+                "spectral_convergence_2048": 2.7485329709505315,
+                "spectral_convergence_512": 2.7538509131003215,
+                "high_band_8_24khz_error_db": 3.4549543828751936,
+                "pcen_envelope_corr": 0.09532671074604766,
+                "pcen_force_log_mae": 0.19331601387735686,
+                "pcen_burst_ratio_pred": 7.017057317759662,
+                "pcen_burst_ratio_gt": 10.270459640093955,
+                "silence_control_sc_2048": 0.9999999969007235,
+                "silence_control_abs_rms_error_db": 110.43837646621576,
+                "silence_control_high_band_error_db": 92.5242324284599
+              }
+            }
+          },
+          "sst4_epic1250": {
+            "label": "EPIC-1250 3-Arm View (SST4)",
+            "description": "Matched 3-arm fine-tune comparison on P04_30 (close container) adding EPIC-1250 (56k EPIC-KITCHENS-100 clips, 494 train recordings, recording-disjoint from P04_30) alongside EPIC-20k, Ego4D-1250, and AVAE-Oracle.",
+            "seed": "SST4",
+            "panel_order": [
+              "GT",
+              "EPIC-20k",
+              "EPIC-1250",
+              "Ego4D-1250"
+            ],
+            "side_by_side_mp4": "sst4_epic/side_by_side/05_epic_kitchens_close_container_compare.mp4",
+            "diagnostic_png": "sst4_epic/diagnostics/05_epic_kitchens_close_container_activity_sound.png",
+            "arm_media": {
+              "GT": {
+                "mp4": "sst4_epic/clips/05_epic_kitchens_close_container/gt.mp4",
+                "wav": "sst4_epic/clips/05_epic_kitchens_close_container/gt.wav"
+              },
+              "EPIC-20k": {
+                "mp4": "sst4_epic/clips/05_epic_kitchens_close_container/20k_1250.mp4",
+                "wav": "sst4_epic/clips/05_epic_kitchens_close_container/20k_1250.wav"
+              },
+              "EPIC-1250": {
+                "mp4": "sst4_epic/clips/05_epic_kitchens_close_container/epic_1250.mp4",
+                "wav": "sst4_epic/clips/05_epic_kitchens_close_container/epic_1250.wav"
+              },
+              "Ego4D-1250": {
+                "mp4": "sst4_epic/clips/05_epic_kitchens_close_container/ego_1250.mp4",
+                "wav": "sst4_epic/clips/05_epic_kitchens_close_container/ego_1250.wav"
+              },
+              "AVAE-Oracle": {
+                "wav": "sst4_epic/clips/05_epic_kitchens_close_container/avae_oracle.wav"
+              }
+            },
+            "av_metrics": {
+              "AVAE-Oracle": {
+                "future_video_mse": 0.0,
+                "future_video_psnr_db": 100.0,
+                "future_audio_signed_rms_error_db": 2.487539,
+                "future_audio_abs_rms_error_db": 2.487539,
+                "prefix_restored_abs_rms_error_db": 12.090877,
+                "spectral_convergence_2048": 0.787776,
+                "spectral_convergence_512": 0.749338,
+                "high_band_8_24khz_error_db": 5.500226,
+                "pcen_envelope_corr": 0.992904,
+                "pcen_force_log_mae": 0.055792,
+                "pcen_burst_ratio_pred": 10.452382,
+                "pcen_burst_ratio_gt": 10.27046
+              },
+              "EPIC-20k": {
+                "future_video_mse": 0.105398,
+                "future_video_psnr_db": 15.792277,
+                "future_audio_signed_rms_error_db": 5.261993,
+                "future_audio_abs_rms_error_db": 5.261993,
+                "prefix_restored_abs_rms_error_db": 9.316423,
+                "spectral_convergence_2048": 1.714258,
+                "spectral_convergence_512": 1.726755,
+                "high_band_8_24khz_error_db": 6.111473,
+                "pcen_envelope_corr": 0.262175,
+                "pcen_force_log_mae": 0.179972,
+                "pcen_burst_ratio_pred": 6.557864,
+                "pcen_burst_ratio_gt": 10.27046
+              },
+              "EPIC-1250": {
+                "future_video_mse": 0.123038,
+                "future_video_psnr_db": 15.120196,
+                "future_audio_signed_rms_error_db": 2.80241,
+                "future_audio_abs_rms_error_db": 2.80241,
+                "prefix_restored_abs_rms_error_db": 11.776006,
+                "spectral_convergence_2048": 1.481656,
+                "spectral_convergence_512": 1.491344,
+                "high_band_8_24khz_error_db": 3.153101,
+                "pcen_envelope_corr": 0.125963,
+                "pcen_force_log_mae": 0.128523,
+                "pcen_burst_ratio_pred": 7.567213,
+                "pcen_burst_ratio_gt": 10.27046
+              },
+              "Ego4D-1250": {
+                "future_video_mse": 0.100125,
+                "future_video_psnr_db": 16.015178,
+                "future_audio_signed_rms_error_db": 7.993247,
+                "future_audio_abs_rms_error_db": 7.993247,
+                "prefix_restored_abs_rms_error_db": 6.585169,
+                "spectral_convergence_2048": 2.70282,
+                "spectral_convergence_512": 2.70857,
+                "high_band_8_24khz_error_db": 3.565605,
+                "pcen_envelope_corr": 0.094575,
+                "pcen_force_log_mae": 0.305305,
+                "pcen_burst_ratio_pred": 5.821212,
+                "pcen_burst_ratio_gt": 10.27046
+              }
+            }
+          }
+        },
+        "provenance": {
+          "source_dataset": "EPIC-KITCHENS-100",
+          "license": "CC BY-NC 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "recording": "P04_30",
+          "split_status": "Recording-disjoint from EPIC-20k (223 train recs) & EPIC-56k (494 train recs)",
+          "modifications": "Model-generated audio-visual continuations; cropped/resampled to 512x512 & 48 kHz stereo"
+        }
+      },
+      "metrics_by_arm": {
+        "AVAE-Oracle": {
+          "n_rollouts": 1,
+          "balanced_pareto_loss": 0.3710958490570547,
+          "composite_forecast_loss": 0.2155790881378639,
+          "mean_future_video_mse": 0.0,
+          "mean_future_video_psnr_db": 100.0,
+          "mean_future_audio_signed_rms_error_db": 2.50417590244615,
+          "mean_future_audio_abs_rms_error_db": 2.50417590244615,
+          "mean_prefix_restored_abs_rms_error_db": 12.0742404963475,
+          "mean_spectral_convergence_2048": 0.7931367665498411,
+          "mean_spectral_convergence_512": 0.7558016556572719,
+          "mean_high_band_8_24khz_error_db": 5.481082122593371,
+          "mean_pcen_envelope_corr": 0.9924515083242418,
+          "mean_pcen_force_log_mae": 0.06163109432585623,
+          "mean_pcen_burst_ratio_pred": 10.563606062574438,
+          "mean_pcen_burst_ratio_gt": 10.270459640093955,
+          "silence_control_sc_2048": 0.9999999969007235,
+          "silence_control_abs_rms_error_db": 110.43837646621576
+        },
+        "Pretrained-0": {
+          "n_rollouts": 2,
+          "balanced_pareto_loss": 3.4659842907302507,
+          "composite_forecast_loss": 2.928992764773971,
+          "mean_future_video_mse": 0.10441122949123383,
+          "mean_future_video_psnr_db": 15.835217873737712,
+          "mean_future_audio_signed_rms_error_db": 17.518267421544344,
+          "mean_future_audio_abs_rms_error_db": 17.518267421544344,
+          "mean_prefix_restored_abs_rms_error_db": 2.939851207153879,
+          "mean_spectral_convergence_2048": 9.998995503774587,
+          "mean_spectral_convergence_512": 10.589661296064577,
+          "mean_high_band_8_24khz_error_db": 17.387200839141006,
+          "mean_pcen_envelope_corr": -0.022960172744055284,
+          "mean_pcen_force_log_mae": 0.27637046461230586,
+          "mean_pcen_burst_ratio_pred": 5.524846219724472,
+          "mean_pcen_burst_ratio_gt": 10.270459640093955,
+          "silence_control_sc_2048": 0.9999999969007235,
+          "silence_control_abs_rms_error_db": 110.43837646621576
+        },
+        "Pretrained-0 (v2av)": {
+          "n_rollouts": 1,
+          "balanced_pareto_loss": 3.460137329161458,
+          "composite_forecast_loss": 2.5224361417221774,
+          "mean_future_video_mse": 0.09777000546455383,
+          "mean_future_video_psnr_db": 16.118543518696004,
+          "mean_future_audio_signed_rms_error_db": 17.261535470358304,
+          "mean_future_audio_abs_rms_error_db": 17.261535470358304,
+          "mean_prefix_restored_abs_rms_error_db": 2.683119711543913,
+          "mean_spectral_convergence_2048": 7.824965760560034,
+          "mean_spectral_convergence_512": 7.967564576815791,
+          "mean_high_band_8_24khz_error_db": 28.19054867918537,
+          "mean_pcen_envelope_corr": 0.04646074859504207,
+          "mean_pcen_force_log_mae": 0.9201595330655028,
+          "mean_pcen_burst_ratio_pred": 1.16529828927797,
+          "mean_pcen_burst_ratio_gt": 10.270459640093955,
+          "silence_control_sc_2048": 0.9999999969007235,
+          "silence_control_abs_rms_error_db": 110.43837646621576
+        },
+        "EPIC-20k": {
+          "n_rollouts": 2,
+          "balanced_pareto_loss": 1.1256094285123843,
+          "composite_forecast_loss": 0.7201393285825225,
+          "mean_future_video_mse": 0.11567742750048637,
+          "mean_future_video_psnr_db": 15.466896105054907,
+          "mean_future_audio_signed_rms_error_db": 3.123925527707881,
+          "mean_future_audio_abs_rms_error_db": 3.123925527707881,
+          "mean_prefix_restored_abs_rms_error_db": 11.454490671572373,
+          "mean_spectral_convergence_2048": 1.4973504109071327,
+          "mean_spectral_convergence_512": 1.5164096355284624,
+          "mean_high_band_8_24khz_error_db": 2.598829106686095,
+          "mean_pcen_envelope_corr": 0.1556883155265809,
+          "mean_pcen_force_log_mae": 0.07618550894759268,
+          "mean_pcen_burst_ratio_pred": 8.771998491604771,
+          "mean_pcen_burst_ratio_gt": 10.270459640093955,
+          "silence_control_sc_2048": 0.9999999969007235,
+          "silence_control_abs_rms_error_db": 110.43837646621576
+        },
+        "Ego4D-1250": {
+          "n_rollouts": 2,
+          "balanced_pareto_loss": 1.5381386123433034,
+          "composite_forecast_loss": 0.9180771514593025,
+          "mean_future_video_mse": 0.11123080924153328,
+          "mean_future_video_psnr_db": 15.581028252560504,
+          "mean_future_audio_signed_rms_error_db": 4.718930137685147,
+          "mean_future_audio_abs_rms_error_db": 4.718930137685147,
+          "mean_prefix_restored_abs_rms_error_db": 9.85948595933024,
+          "mean_spectral_convergence_2048": 2.088361438330712,
+          "mean_spectral_convergence_512": 2.091622288922613,
+          "mean_high_band_8_24khz_error_db": 12.962933505410753,
+          "mean_pcen_envelope_corr": 0.0896861655499653,
+          "mean_pcen_force_log_mae": 0.22871009609032977,
+          "mean_pcen_burst_ratio_pred": 19.103920462486283,
+          "mean_pcen_burst_ratio_gt": 10.270459640093955,
+          "silence_control_sc_2048": 0.9999999969007235,
+          "silence_control_abs_rms_error_db": 110.43837646621576
+        },
+        "EPIC-1250 (SST4 seed)": {
+          "n_rollouts": 1,
+          "mean_future_video_mse": 0.123038,
+          "mean_future_video_psnr_db": 15.120196,
+          "mean_future_audio_signed_rms_error_db": 2.80241,
+          "mean_future_audio_abs_rms_error_db": 2.80241,
+          "mean_prefix_restored_abs_rms_error_db": 11.776006,
+          "mean_spectral_convergence_2048": 1.481656,
+          "mean_spectral_convergence_512": 1.491344,
+          "mean_high_band_8_24khz_error_db": 3.153101,
+          "mean_pcen_envelope_corr": 0.125963,
+          "mean_pcen_force_log_mae": 0.128523,
+          "mean_pcen_burst_ratio_pred": 7.567213,
+          "mean_pcen_burst_ratio_gt": 10.27046
+        }
+      }
+    },
+    "sst4_epic": {
+      "title": "EPIC-KITCHENS-100 Manipulation Acoustic Diagnostics (4 New Scenarios + P04_30 Cross-Link)",
+      "models": [
+        "GT",
+        "EPIC-20k",
+        "EPIC-1250",
+        "Ego4D-1250",
+        "AVAE-Oracle"
+      ],
+      "deduplicated_p04_30_note": "P04_30 (close container) is the 5th EPIC-KITCHENS-100 manipulation scenario; it is deduplicated onto Tab 1 (Hero P04_30 \u2192 'EPIC-1250 3-Arm View') rather than shown as a duplicate card here. The aggregate metrics table below averages over all 5 recording-disjoint EPIC manipulation clips (P04_30, P01_11, P08_09, P08_17, P07_18).",
+      "scenarios": [
+        {
+          "id": "sst4_06_epic_kitchens_take_tray",
+          "index": 6,
+          "index_tag": "06",
+          "recording": "P01_11",
+          "participant": "P01",
+          "label": "take tray",
+          "text": "take tray.",
+          "fps": 19.98,
+          "frames": 65,
+          "observed_frames": 5,
+          "observed_seconds": 0.2503,
+          "duration_seconds": 3.2533,
+          "onset_rel_seconds": 0.675,
+          "recording_disjoint_epic20k": true,
+          "recording_disjoint_epic56k": true,
+          "in_domain_arms": [
+            "EPIC-20k",
+            "EPIC-1250"
+          ],
+          "poster_png": "sst4_epic/side_by_side/06_epic_kitchens_take_tray_poster.png",
+          "side_by_side_mp4": "sst4_epic/side_by_side/06_epic_kitchens_take_tray_compare.mp4",
+          "diagnostic_png": "sst4_epic/diagnostics/06_epic_kitchens_take_tray_activity_sound.png",
+          "arm_media": {
+            "GT": {
+              "mp4": "sst4_epic/clips/06_epic_kitchens_take_tray/gt.mp4",
+              "wav": "sst4_epic/clips/06_epic_kitchens_take_tray/gt.wav"
+            },
+            "EPIC-20k": {
+              "mp4": "sst4_epic/clips/06_epic_kitchens_take_tray/20k_1250.mp4",
+              "wav": "sst4_epic/clips/06_epic_kitchens_take_tray/20k_1250.wav"
+            },
+            "EPIC-1250": {
+              "mp4": "sst4_epic/clips/06_epic_kitchens_take_tray/epic_1250.mp4",
+              "wav": "sst4_epic/clips/06_epic_kitchens_take_tray/epic_1250.wav"
+            },
+            "Ego4D-1250": {
+              "mp4": "sst4_epic/clips/06_epic_kitchens_take_tray/ego_1250.mp4",
+              "wav": "sst4_epic/clips/06_epic_kitchens_take_tray/ego_1250.wav"
+            },
+            "AVAE-Oracle": {
+              "wav": "sst4_epic/clips/06_epic_kitchens_take_tray/avae_oracle.wav"
+            }
+          },
+          "av_metrics": {
+            "AVAE-Oracle": {
+              "future_video_mse": 0.0,
+              "future_video_psnr_db": 100.0,
+              "future_audio_signed_rms_error_db": 0.561496,
+              "future_audio_abs_rms_error_db": 0.561496,
+              "prefix_restored_abs_rms_error_db": 22.074231,
+              "spectral_convergence_2048": 0.720881,
+              "spectral_convergence_512": 0.678177,
+              "high_band_8_24khz_error_db": 0.188959,
+              "pcen_envelope_corr": 0.975534,
+              "pcen_force_log_mae": 0.094277,
+              "pcen_burst_ratio_pred": 6.714223,
+              "pcen_burst_ratio_gt": 5.846286
+            },
+            "EPIC-20k": {
+              "future_video_mse": 0.080618,
+              "future_video_psnr_db": 16.956285,
+              "future_audio_signed_rms_error_db": 4.034383,
+              "future_audio_abs_rms_error_db": 4.034383,
+              "prefix_restored_abs_rms_error_db": 18.601344,
+              "spectral_convergence_2048": 1.75682,
+              "spectral_convergence_512": 1.759089,
+              "high_band_8_24khz_error_db": 3.251006,
+              "pcen_envelope_corr": 0.024201,
+              "pcen_force_log_mae": 0.223861,
+              "pcen_burst_ratio_pred": 8.489276,
+              "pcen_burst_ratio_gt": 5.846286
+            },
+            "EPIC-1250": {
+              "future_video_mse": 0.110403,
+              "future_video_psnr_db": 15.590803,
+              "future_audio_signed_rms_error_db": 0.892127,
+              "future_audio_abs_rms_error_db": 0.892127,
+              "prefix_restored_abs_rms_error_db": 21.7436,
+              "spectral_convergence_2048": 1.364312,
+              "spectral_convergence_512": 1.363935,
+              "high_band_8_24khz_error_db": 0.529585,
+              "pcen_envelope_corr": -0.017994,
+              "pcen_force_log_mae": 0.390967,
+              "pcen_burst_ratio_pred": 11.531924,
+              "pcen_burst_ratio_gt": 5.846286
+            },
+            "Ego4D-1250": {
+              "future_video_mse": 0.10532,
+              "future_video_psnr_db": 15.7955,
+              "future_audio_signed_rms_error_db": 7.375061,
+              "future_audio_abs_rms_error_db": 7.375061,
+              "prefix_restored_abs_rms_error_db": 15.260666,
+              "spectral_convergence_2048": 2.770164,
+              "spectral_convergence_512": 2.751711,
+              "high_band_8_24khz_error_db": 16.32525,
+              "pcen_envelope_corr": -0.052057,
+              "pcen_force_log_mae": 0.352062,
+              "pcen_burst_ratio_pred": 15.335238,
+              "pcen_burst_ratio_gt": 5.846286
+            }
+          },
+          "provenance": {
+            "source_dataset": "EPIC-KITCHENS-100",
+            "license": "CC BY-NC 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "recording": "P01_11",
+            "split_status": "Recording-disjoint from EPIC-20k (223 train recs) & EPIC-56k (494 train recs)",
+            "modifications": "Model-generated audio-visual continuations; cropped/resampled to 512x512 & 48 kHz stereo"
+          }
+        },
+        {
+          "id": "sst4_07_epic_kitchens_get_plastic_bag",
+          "index": 7,
+          "index_tag": "07",
+          "recording": "P08_09",
+          "participant": "P08",
+          "label": "get plastic bag",
+          "text": "get plastic bag",
+          "fps": 19.98,
+          "frames": 65,
+          "observed_frames": 5,
+          "observed_seconds": 0.2503,
+          "duration_seconds": 3.2533,
+          "onset_rel_seconds": 0.65,
+          "recording_disjoint_epic20k": true,
+          "recording_disjoint_epic56k": true,
+          "in_domain_arms": [
+            "EPIC-20k",
+            "EPIC-1250"
+          ],
+          "poster_png": "sst4_epic/side_by_side/07_epic_kitchens_get_plastic_bag_poster.png",
+          "side_by_side_mp4": "sst4_epic/side_by_side/07_epic_kitchens_get_plastic_bag_compare.mp4",
+          "diagnostic_png": "sst4_epic/diagnostics/07_epic_kitchens_get_plastic_bag_activity_sound.png",
+          "arm_media": {
+            "GT": {
+              "mp4": "sst4_epic/clips/07_epic_kitchens_get_plastic_bag/gt.mp4",
+              "wav": "sst4_epic/clips/07_epic_kitchens_get_plastic_bag/gt.wav"
+            },
+            "EPIC-20k": {
+              "mp4": "sst4_epic/clips/07_epic_kitchens_get_plastic_bag/20k_1250.mp4",
+              "wav": "sst4_epic/clips/07_epic_kitchens_get_plastic_bag/20k_1250.wav"
+            },
+            "EPIC-1250": {
+              "mp4": "sst4_epic/clips/07_epic_kitchens_get_plastic_bag/epic_1250.mp4",
+              "wav": "sst4_epic/clips/07_epic_kitchens_get_plastic_bag/epic_1250.wav"
+            },
+            "Ego4D-1250": {
+              "mp4": "sst4_epic/clips/07_epic_kitchens_get_plastic_bag/ego_1250.mp4",
+              "wav": "sst4_epic/clips/07_epic_kitchens_get_plastic_bag/ego_1250.wav"
+            },
+            "AVAE-Oracle": {
+              "wav": "sst4_epic/clips/07_epic_kitchens_get_plastic_bag/avae_oracle.wav"
+            }
+          },
+          "av_metrics": {
+            "AVAE-Oracle": {
+              "future_video_mse": 0.0,
+              "future_video_psnr_db": 100.0,
+              "future_audio_signed_rms_error_db": 8.096421,
+              "future_audio_abs_rms_error_db": 8.096421,
+              "prefix_restored_abs_rms_error_db": 19.570791,
+              "spectral_convergence_2048": 1.885089,
+              "spectral_convergence_512": 1.86681,
+              "high_band_8_24khz_error_db": 8.674318,
+              "pcen_envelope_corr": 0.876951,
+              "pcen_force_log_mae": 0.056309,
+              "pcen_burst_ratio_pred": 2.62542,
+              "pcen_burst_ratio_gt": 2.429798
+            },
+            "EPIC-20k": {
+              "future_video_mse": 0.172378,
+              "future_video_psnr_db": 13.655787,
+              "future_audio_signed_rms_error_db": 14.462482,
+              "future_audio_abs_rms_error_db": 14.462482,
+              "prefix_restored_abs_rms_error_db": 13.20473,
+              "spectral_convergence_2048": 4.805364,
+              "spectral_convergence_512": 4.794355,
+              "high_band_8_24khz_error_db": 17.527921,
+              "pcen_envelope_corr": -0.050276,
+              "pcen_force_log_mae": 0.13257,
+              "pcen_burst_ratio_pred": 3.053277,
+              "pcen_burst_ratio_gt": 2.429798
+            },
+            "EPIC-1250": {
+              "future_video_mse": 0.154237,
+              "future_video_psnr_db": 14.138725,
+              "future_audio_signed_rms_error_db": 12.998739,
+              "future_audio_abs_rms_error_db": 12.998739,
+              "prefix_restored_abs_rms_error_db": 14.668473,
+              "spectral_convergence_2048": 4.014717,
+              "spectral_convergence_512": 4.008342,
+              "high_band_8_24khz_error_db": 12.838334,
+              "pcen_envelope_corr": 0.103839,
+              "pcen_force_log_mae": 0.112217,
+              "pcen_burst_ratio_pred": 2.926527,
+              "pcen_burst_ratio_gt": 2.429798
+            },
+            "Ego4D-1250": {
+              "future_video_mse": 0.160168,
+              "future_video_psnr_db": 13.974842,
+              "future_audio_signed_rms_error_db": 18.628955,
+              "future_audio_abs_rms_error_db": 18.628955,
+              "prefix_restored_abs_rms_error_db": 9.038258,
+              "spectral_convergence_2048": 9.017627,
+              "spectral_convergence_512": 8.978124,
+              "high_band_8_24khz_error_db": 6.272579,
+              "pcen_envelope_corr": 0.030672,
+              "pcen_force_log_mae": 0.542164,
+              "pcen_burst_ratio_pred": 7.080101,
+              "pcen_burst_ratio_gt": 2.429798
+            }
+          },
+          "provenance": {
+            "source_dataset": "EPIC-KITCHENS-100",
+            "license": "CC BY-NC 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "recording": "P08_09",
+            "split_status": "Recording-disjoint from EPIC-20k (223 train recs) & EPIC-56k (494 train recs)",
+            "modifications": "Model-generated audio-visual continuations; cropped/resampled to 512x512 & 48 kHz stereo"
+          }
+        },
+        {
+          "id": "sst4_08_epic_kitchens_place_sponge",
+          "index": 8,
+          "index_tag": "08",
+          "recording": "P08_17",
+          "participant": "P08",
+          "label": "place sponge",
+          "text": "place sponge",
+          "fps": 19.98,
+          "frames": 97,
+          "observed_frames": 9,
+          "observed_seconds": 0.4505,
+          "duration_seconds": 4.8549,
+          "onset_rel_seconds": 0.7,
+          "recording_disjoint_epic20k": true,
+          "recording_disjoint_epic56k": true,
+          "in_domain_arms": [
+            "EPIC-20k",
+            "EPIC-1250"
+          ],
+          "poster_png": "sst4_epic/side_by_side/08_epic_kitchens_place_sponge_poster.png",
+          "side_by_side_mp4": "sst4_epic/side_by_side/08_epic_kitchens_place_sponge_compare.mp4",
+          "diagnostic_png": "sst4_epic/diagnostics/08_epic_kitchens_place_sponge_activity_sound.png",
+          "arm_media": {
+            "GT": {
+              "mp4": "sst4_epic/clips/08_epic_kitchens_place_sponge/gt.mp4",
+              "wav": "sst4_epic/clips/08_epic_kitchens_place_sponge/gt.wav"
+            },
+            "EPIC-20k": {
+              "mp4": "sst4_epic/clips/08_epic_kitchens_place_sponge/20k_1250.mp4",
+              "wav": "sst4_epic/clips/08_epic_kitchens_place_sponge/20k_1250.wav"
+            },
+            "EPIC-1250": {
+              "mp4": "sst4_epic/clips/08_epic_kitchens_place_sponge/epic_1250.mp4",
+              "wav": "sst4_epic/clips/08_epic_kitchens_place_sponge/epic_1250.wav"
+            },
+            "Ego4D-1250": {
+              "mp4": "sst4_epic/clips/08_epic_kitchens_place_sponge/ego_1250.mp4",
+              "wav": "sst4_epic/clips/08_epic_kitchens_place_sponge/ego_1250.wav"
+            },
+            "AVAE-Oracle": {
+              "wav": "sst4_epic/clips/08_epic_kitchens_place_sponge/avae_oracle.wav"
+            }
+          },
+          "av_metrics": {
+            "AVAE-Oracle": {
+              "future_video_mse": 0.0,
+              "future_video_psnr_db": 100.0,
+              "future_audio_signed_rms_error_db": -0.39203,
+              "future_audio_abs_rms_error_db": 0.39203,
+              "prefix_restored_abs_rms_error_db": 29.388506,
+              "spectral_convergence_2048": 0.454568,
+              "spectral_convergence_512": 0.42139,
+              "high_band_8_24khz_error_db": 1.211693,
+              "pcen_envelope_corr": 0.993861,
+              "pcen_force_log_mae": 0.111671,
+              "pcen_burst_ratio_pred": 28.235041,
+              "pcen_burst_ratio_gt": 24.95102
+            },
+            "EPIC-20k": {
+              "future_video_mse": 0.170161,
+              "future_video_psnr_db": 13.711995,
+              "future_audio_signed_rms_error_db": 11.189037,
+              "future_audio_abs_rms_error_db": 11.189037,
+              "prefix_restored_abs_rms_error_db": 17.807438,
+              "spectral_convergence_2048": 2.464606,
+              "spectral_convergence_512": 2.390758,
+              "high_band_8_24khz_error_db": 25.703907,
+              "pcen_envelope_corr": 0.010293,
+              "pcen_force_log_mae": 0.826257,
+              "pcen_burst_ratio_pred": 6.529703,
+              "pcen_burst_ratio_gt": 24.95102
+            },
+            "EPIC-1250": {
+              "future_video_mse": 0.185594,
+              "future_video_psnr_db": 13.334951,
+              "future_audio_signed_rms_error_db": 11.293874,
+              "future_audio_abs_rms_error_db": 11.293874,
+              "prefix_restored_abs_rms_error_db": 17.702601,
+              "spectral_convergence_2048": 2.303962,
+              "spectral_convergence_512": 2.243243,
+              "high_band_8_24khz_error_db": 25.529749,
+              "pcen_envelope_corr": 7e-05,
+              "pcen_force_log_mae": 0.864665,
+              "pcen_burst_ratio_pred": 6.173911,
+              "pcen_burst_ratio_gt": 24.95102
+            },
+            "Ego4D-1250": {
+              "future_video_mse": 0.165057,
+              "future_video_psnr_db": 13.84427,
+              "future_audio_signed_rms_error_db": 1.605911,
+              "future_audio_abs_rms_error_db": 1.605911,
+              "prefix_restored_abs_rms_error_db": 27.390565,
+              "spectral_convergence_2048": 1.565634,
+              "spectral_convergence_512": 1.594797,
+              "high_band_8_24khz_error_db": 2.310335,
+              "pcen_envelope_corr": -0.016188,
+              "pcen_force_log_mae": 1.008918,
+              "pcen_burst_ratio_pred": 5.712719,
+              "pcen_burst_ratio_gt": 24.95102
+            }
+          },
+          "provenance": {
+            "source_dataset": "EPIC-KITCHENS-100",
+            "license": "CC BY-NC 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "recording": "P08_17",
+            "split_status": "Recording-disjoint from EPIC-20k (223 train recs) & EPIC-56k (494 train recs)",
+            "modifications": "Model-generated audio-visual continuations; cropped/resampled to 512x512 & 48 kHz stereo"
+          }
+        },
+        {
+          "id": "sst4_09_epic_kitchens_pour_cereal_into_plate",
+          "index": 9,
+          "index_tag": "09",
+          "recording": "P07_18",
+          "participant": "P07",
+          "label": "pour cereal into plate",
+          "text": "pour cereal into plate",
+          "fps": 19.98,
+          "frames": 97,
+          "observed_frames": 5,
+          "observed_seconds": 0.2503,
+          "duration_seconds": 4.8549,
+          "onset_rel_seconds": 0.375,
+          "recording_disjoint_epic20k": true,
+          "recording_disjoint_epic56k": true,
+          "in_domain_arms": [
+            "EPIC-20k",
+            "EPIC-1250"
+          ],
+          "poster_png": "sst4_epic/side_by_side/09_epic_kitchens_pour_cereal_into_plate_poster.png",
+          "side_by_side_mp4": "sst4_epic/side_by_side/09_epic_kitchens_pour_cereal_into_plate_compare.mp4",
+          "diagnostic_png": "sst4_epic/diagnostics/09_epic_kitchens_pour_cereal_into_plate_activity_sound.png",
+          "arm_media": {
+            "GT": {
+              "mp4": "sst4_epic/clips/09_epic_kitchens_pour_cereal_into_plate/gt.mp4",
+              "wav": "sst4_epic/clips/09_epic_kitchens_pour_cereal_into_plate/gt.wav"
+            },
+            "EPIC-20k": {
+              "mp4": "sst4_epic/clips/09_epic_kitchens_pour_cereal_into_plate/20k_1250.mp4",
+              "wav": "sst4_epic/clips/09_epic_kitchens_pour_cereal_into_plate/20k_1250.wav"
+            },
+            "EPIC-1250": {
+              "mp4": "sst4_epic/clips/09_epic_kitchens_pour_cereal_into_plate/epic_1250.mp4",
+              "wav": "sst4_epic/clips/09_epic_kitchens_pour_cereal_into_plate/epic_1250.wav"
+            },
+            "Ego4D-1250": {
+              "mp4": "sst4_epic/clips/09_epic_kitchens_pour_cereal_into_plate/ego_1250.mp4",
+              "wav": "sst4_epic/clips/09_epic_kitchens_pour_cereal_into_plate/ego_1250.wav"
+            },
+            "AVAE-Oracle": {
+              "wav": "sst4_epic/clips/09_epic_kitchens_pour_cereal_into_plate/avae_oracle.wav"
+            }
+          },
+          "av_metrics": {
+            "AVAE-Oracle": {
+              "future_video_mse": 0.0,
+              "future_video_psnr_db": 100.0,
+              "future_audio_signed_rms_error_db": 2.996506,
+              "future_audio_abs_rms_error_db": 2.996506,
+              "prefix_restored_abs_rms_error_db": 13.680068,
+              "spectral_convergence_2048": 0.905474,
+              "spectral_convergence_512": 0.881559,
+              "high_band_8_24khz_error_db": 2.530771,
+              "pcen_envelope_corr": 0.948952,
+              "pcen_force_log_mae": 0.017326,
+              "pcen_burst_ratio_pred": 3.398615,
+              "pcen_burst_ratio_gt": 3.587701
+            },
+            "EPIC-20k": {
+              "future_video_mse": 0.02918,
+              "future_video_psnr_db": 21.369763,
+              "future_audio_signed_rms_error_db": 5.852547,
+              "future_audio_abs_rms_error_db": 5.852547,
+              "prefix_restored_abs_rms_error_db": 10.824026,
+              "spectral_convergence_2048": 1.796507,
+              "spectral_convergence_512": 1.792013,
+              "high_band_8_24khz_error_db": 6.821418,
+              "pcen_envelope_corr": -0.072381,
+              "pcen_force_log_mae": 0.131865,
+              "pcen_burst_ratio_pred": 4.466118,
+              "pcen_burst_ratio_gt": 3.587701
+            },
+            "EPIC-1250": {
+              "future_video_mse": 0.023629,
+              "future_video_psnr_db": 22.286144,
+              "future_audio_signed_rms_error_db": 5.469359,
+              "future_audio_abs_rms_error_db": 5.469359,
+              "prefix_restored_abs_rms_error_db": 11.207215,
+              "spectral_convergence_2048": 1.74641,
+              "spectral_convergence_512": 1.742781,
+              "high_band_8_24khz_error_db": 7.751908,
+              "pcen_envelope_corr": 0.00325,
+              "pcen_force_log_mae": 0.002231,
+              "pcen_burst_ratio_pred": 3.765667,
+              "pcen_burst_ratio_gt": 3.587701
+            },
+            "Ego4D-1250": {
+              "future_video_mse": 0.026807,
+              "future_video_psnr_db": 21.738151,
+              "future_audio_signed_rms_error_db": -8.105836,
+              "future_audio_abs_rms_error_db": 8.105836,
+              "prefix_restored_abs_rms_error_db": 24.78241,
+              "spectral_convergence_2048": 0.967698,
+              "spectral_convergence_512": 0.967755,
+              "high_band_8_24khz_error_db": 18.167103,
+              "pcen_envelope_corr": -0.183746,
+              "pcen_force_log_mae": 0.359068,
+              "pcen_burst_ratio_pred": 8.575932,
+              "pcen_burst_ratio_gt": 3.587701
+            }
+          },
+          "provenance": {
+            "source_dataset": "EPIC-KITCHENS-100",
+            "license": "CC BY-NC 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "recording": "P07_18",
+            "split_status": "Recording-disjoint from EPIC-20k (223 train recs) & EPIC-56k (494 train recs)",
+            "modifications": "Model-generated audio-visual continuations; cropped/resampled to 512x512 & 48 kHz stereo"
+          }
+        }
+      ],
+      "metrics_5clip_epic_only": {
+        "AVAE-Oracle": {
+          "n_rollouts": 5,
+          "mean_future_video_mse": 0.0,
+          "mean_future_video_psnr_db": 100.0,
+          "mean_future_audio_signed_rms_error_db": 2.749986,
+          "mean_future_audio_abs_rms_error_db": 2.906798,
+          "mean_prefix_restored_abs_rms_error_db": 19.360895,
+          "mean_spectral_convergence_2048": 0.950758,
+          "mean_spectral_convergence_512": 0.919455,
+          "mean_high_band_8_24khz_error_db": 3.621193,
+          "mean_pcen_envelope_corr": 0.95764,
+          "mean_pcen_force_log_mae": 0.067075,
+          "mean_pcen_burst_ratio_pred": 10.285136,
+          "mean_pcen_burst_ratio_gt": 9.417053
+        },
+        "EPIC-20k": {
+          "n_rollouts": 5,
+          "mean_future_video_mse": 0.111547,
+          "mean_future_video_psnr_db": 16.297221,
+          "mean_future_audio_signed_rms_error_db": 8.160088,
+          "mean_future_audio_abs_rms_error_db": 8.160088,
+          "mean_prefix_restored_abs_rms_error_db": 13.950792,
+          "mean_spectral_convergence_2048": 2.507511,
+          "mean_spectral_convergence_512": 2.492594,
+          "mean_high_band_8_24khz_error_db": 11.883145,
+          "mean_pcen_envelope_corr": 0.034802,
+          "mean_pcen_force_log_mae": 0.298905,
+          "mean_pcen_burst_ratio_pred": 5.819248,
+          "mean_pcen_burst_ratio_gt": 9.417053
+        },
+        "EPIC-1250": {
+          "n_rollouts": 5,
+          "mean_future_video_mse": 0.11938,
+          "mean_future_video_psnr_db": 16.094164,
+          "mean_future_audio_signed_rms_error_db": 6.691302,
+          "mean_future_audio_abs_rms_error_db": 6.691302,
+          "mean_prefix_restored_abs_rms_error_db": 15.419579,
+          "mean_spectral_convergence_2048": 2.182211,
+          "mean_spectral_convergence_512": 2.169929,
+          "mean_high_band_8_24khz_error_db": 9.960535,
+          "mean_pcen_envelope_corr": 0.043026,
+          "mean_pcen_force_log_mae": 0.299721,
+          "mean_pcen_burst_ratio_pred": 6.393048,
+          "mean_pcen_burst_ratio_gt": 9.417053
+        },
+        "Ego4D-1250": {
+          "n_rollouts": 5,
+          "mean_future_video_mse": 0.111495,
+          "mean_future_video_psnr_db": 16.273588,
+          "mean_future_audio_signed_rms_error_db": 5.499468,
+          "mean_future_audio_abs_rms_error_db": 8.741802,
+          "mean_prefix_restored_abs_rms_error_db": 16.611414,
+          "mean_spectral_convergence_2048": 3.404789,
+          "mean_spectral_convergence_512": 3.400191,
+          "mean_high_band_8_24khz_error_db": 9.328174,
+          "mean_pcen_envelope_corr": -0.025349,
+          "mean_pcen_force_log_mae": 0.513503,
+          "mean_pcen_burst_ratio_pred": 8.50504,
+          "mean_pcen_burst_ratio_gt": 9.417053
+        }
+      }
+    },
+    "epic_eval64": {
+      "title": "EPIC-eval64 Recording-Disjoint Benchmark (6 Showcased Clips \u00b7 n=64 Scored)",
+      "models": [
+        "GT",
+        "EPIC-20k",
+        "EPIC-1250",
+        "Ego4D-1250"
+      ],
+      "scenarios": [
+        {
+          "id": "eval64_00_close_drawer",
+          "index": 0,
+          "index_tag": "00",
+          "category": "open_close_appliance",
+          "recording": "P03_23",
+          "participant": "P03",
+          "label": "close drawer",
+          "text": "close drawer",
+          "fps": 29.97,
+          "frames": 65,
+          "observed_frames": 33,
+          "observed_seconds": 1.1011,
+          "duration_seconds": 2.1688,
+          "recording_disjoint_epic20k": true,
+          "recording_disjoint_epic56k": true,
+          "in_domain_arms": [
+            "EPIC-20k",
+            "EPIC-1250"
+          ],
+          "poster_png": "epic_eval64/side_by_side/00_close_drawer_poster.png",
+          "side_by_side_mp4": "epic_eval64/side_by_side/00_close_drawer_compare.mp4",
+          "arm_media": {
+            "GT": {
+              "mp4": "epic_eval64/clips/00_close_drawer/gt.mp4"
+            },
+            "EPIC-20k": {
+              "mp4": "epic_eval64/clips/00_close_drawer/20k_1250.mp4"
+            },
+            "EPIC-1250": {
+              "mp4": "epic_eval64/clips/00_close_drawer/epic_1250.mp4"
+            },
+            "Ego4D-1250": {
+              "mp4": "epic_eval64/clips/00_close_drawer/ego_1250.mp4"
+            }
+          },
+          "av_metrics": {
+            "EPIC-20k": {
+              "future_video_mse": 0.116944,
+              "future_video_psnr_db": 15.340804,
+              "future_audio_signed_rms_error_db": 5.239428,
+              "future_audio_abs_rms_error_db": 5.239428,
+              "prefix_restored_abs_rms_error_db": 4.741741,
+              "spectral_convergence_2048": 2.051566,
+              "spectral_convergence_512": 2.052666,
+              "high_band_8_24khz_error_db": 2.839992,
+              "pcen_envelope_corr": -0.282603,
+              "pcen_force_log_mae": 0.40298,
+              "pcen_burst_ratio_pred": 5.238987,
+              "pcen_burst_ratio_gt": 11.397183
+            },
+            "EPIC-1250": {
+              "future_video_mse": 0.123615,
+              "future_video_psnr_db": 15.099878,
+              "future_audio_signed_rms_error_db": 7.124677,
+              "future_audio_abs_rms_error_db": 7.124677,
+              "prefix_restored_abs_rms_error_db": 2.856493,
+              "spectral_convergence_2048": 2.53582,
+              "spectral_convergence_512": 2.537364,
+              "high_band_8_24khz_error_db": 5.943498,
+              "pcen_envelope_corr": -0.277094,
+              "pcen_force_log_mae": 0.345514,
+              "pcen_burst_ratio_pred": 5.500438,
+              "pcen_burst_ratio_gt": 11.397183
+            },
+            "Ego4D-1250": {
+              "future_video_mse": 0.082525,
+              "future_video_psnr_db": 16.854722,
+              "future_audio_signed_rms_error_db": 9.828333,
+              "future_audio_abs_rms_error_db": 9.828333,
+              "prefix_restored_abs_rms_error_db": 0.152836,
+              "spectral_convergence_2048": 3.791143,
+              "spectral_convergence_512": 4.028478,
+              "high_band_8_24khz_error_db": 10.870775,
+              "pcen_envelope_corr": -0.083226,
+              "pcen_force_log_mae": 0.335512,
+              "pcen_burst_ratio_pred": 5.058499,
+              "pcen_burst_ratio_gt": 11.397183
+            }
+          },
+          "provenance": {
+            "source_dataset": "EPIC-KITCHENS-100",
+            "license": "CC BY-NC 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "recording": "P03_23",
+            "split_status": "Recording-disjoint from EPIC-20k (223 train recs) & EPIC-56k (494 train recs)",
+            "modifications": "Model-generated audio-visual continuations; cropped/resampled to 512x512 & 48 kHz stereo"
+          }
+        },
+        {
+          "id": "eval64_05_shake_pan",
+          "index": 5,
+          "index_tag": "05",
+          "category": "pour_cook_stir",
+          "recording": "P08_17",
+          "participant": "P08",
+          "label": "shake pan",
+          "text": "shake pan",
+          "fps": 19.98,
+          "frames": 129,
+          "observed_frames": 33,
+          "observed_seconds": 1.6517,
+          "duration_seconds": 6.4565,
+          "recording_disjoint_epic20k": true,
+          "recording_disjoint_epic56k": true,
+          "in_domain_arms": [
+            "EPIC-20k",
+            "EPIC-1250"
+          ],
+          "poster_png": "epic_eval64/side_by_side/05_shake_pan_poster.png",
+          "side_by_side_mp4": "epic_eval64/side_by_side/05_shake_pan_compare.mp4",
+          "arm_media": {
+            "GT": {
+              "mp4": "epic_eval64/clips/05_shake_pan/gt.mp4"
+            },
+            "EPIC-20k": {
+              "mp4": "epic_eval64/clips/05_shake_pan/20k_1250.mp4"
+            },
+            "EPIC-1250": {
+              "mp4": "epic_eval64/clips/05_shake_pan/epic_1250.mp4"
+            },
+            "Ego4D-1250": {
+              "mp4": "epic_eval64/clips/05_shake_pan/ego_1250.mp4"
+            }
+          },
+          "av_metrics": {
+            "EPIC-20k": {
+              "future_video_mse": 0.092775,
+              "future_video_psnr_db": 16.34629,
+              "future_audio_signed_rms_error_db": 0.959413,
+              "future_audio_abs_rms_error_db": 0.959413,
+              "prefix_restored_abs_rms_error_db": 14.813355,
+              "spectral_convergence_2048": 1.435422,
+              "spectral_convergence_512": 1.441772,
+              "high_band_8_24khz_error_db": 1.017472,
+              "pcen_envelope_corr": -0.028574,
+              "pcen_force_log_mae": 0.269177,
+              "pcen_burst_ratio_pred": 19.801217,
+              "pcen_burst_ratio_gt": 11.883507
+            },
+            "EPIC-1250": {
+              "future_video_mse": 0.101382,
+              "future_video_psnr_db": 15.960981,
+              "future_audio_signed_rms_error_db": 10.708493,
+              "future_audio_abs_rms_error_db": 10.708493,
+              "prefix_restored_abs_rms_error_db": 5.064275,
+              "spectral_convergence_2048": 4.54482,
+              "spectral_convergence_512": 4.843089,
+              "high_band_8_24khz_error_db": 5.289028,
+              "pcen_envelope_corr": -0.002311,
+              "pcen_force_log_mae": 0.016761,
+              "pcen_burst_ratio_pred": 10.932145,
+              "pcen_burst_ratio_gt": 11.883507
+            },
+            "Ego4D-1250": {
+              "future_video_mse": 0.147436,
+              "future_video_psnr_db": 14.334563,
+              "future_audio_signed_rms_error_db": 1.788651,
+              "future_audio_abs_rms_error_db": 1.788651,
+              "prefix_restored_abs_rms_error_db": 13.984117,
+              "spectral_convergence_2048": 1.600267,
+              "spectral_convergence_512": 1.601973,
+              "high_band_8_24khz_error_db": 10.634062,
+              "pcen_envelope_corr": -0.046183,
+              "pcen_force_log_mae": 0.098435,
+              "pcen_burst_ratio_pred": 17.397153,
+              "pcen_burst_ratio_gt": 11.883507
+            }
+          },
+          "provenance": {
+            "source_dataset": "EPIC-KITCHENS-100",
+            "license": "CC BY-NC 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "recording": "P08_17",
+            "split_status": "Recording-disjoint from EPIC-20k (223 train recs) & EPIC-56k (494 train recs)",
+            "modifications": "Model-generated audio-visual continuations; cropped/resampled to 512x512 & 48 kHz stereo"
+          }
+        },
+        {
+          "id": "eval64_14_put_chopping_board_down",
+          "index": 14,
+          "index_tag": "14",
+          "category": "drop_strike_place",
+          "recording": "P04_29",
+          "participant": "P04",
+          "label": "put chopping board down",
+          "text": "put chopping board down",
+          "fps": 29.97,
+          "frames": 129,
+          "observed_frames": 17,
+          "observed_seconds": 0.5672,
+          "duration_seconds": 4.3043,
+          "recording_disjoint_epic20k": true,
+          "recording_disjoint_epic56k": true,
+          "in_domain_arms": [
+            "EPIC-20k",
+            "EPIC-1250"
+          ],
+          "poster_png": "epic_eval64/side_by_side/14_put_chopping_board_down_poster.png",
+          "side_by_side_mp4": "epic_eval64/side_by_side/14_put_chopping_board_down_compare.mp4",
+          "arm_media": {
+            "GT": {
+              "mp4": "epic_eval64/clips/14_put_chopping_board_down/gt.mp4"
+            },
+            "EPIC-20k": {
+              "mp4": "epic_eval64/clips/14_put_chopping_board_down/20k_1250.mp4"
+            },
+            "EPIC-1250": {
+              "mp4": "epic_eval64/clips/14_put_chopping_board_down/epic_1250.mp4"
+            },
+            "Ego4D-1250": {
+              "mp4": "epic_eval64/clips/14_put_chopping_board_down/ego_1250.mp4"
+            }
+          },
+          "av_metrics": {
+            "EPIC-20k": {
+              "future_video_mse": 0.110064,
+              "future_video_psnr_db": 15.604157,
+              "future_audio_signed_rms_error_db": 3.864612,
+              "future_audio_abs_rms_error_db": 3.864612,
+              "prefix_restored_abs_rms_error_db": 20.611528,
+              "spectral_convergence_2048": 1.617957,
+              "spectral_convergence_512": 1.609657,
+              "high_band_8_24khz_error_db": 7.220782,
+              "pcen_envelope_corr": -0.025729,
+              "pcen_force_log_mae": 0.31575,
+              "pcen_burst_ratio_pred": 16.181073,
+              "pcen_burst_ratio_gt": 18.43919
+            },
+            "EPIC-1250": {
+              "future_video_mse": 0.112956,
+              "future_video_psnr_db": 15.491517,
+              "future_audio_signed_rms_error_db": 3.609207,
+              "future_audio_abs_rms_error_db": 3.609207,
+              "prefix_restored_abs_rms_error_db": 20.866932,
+              "spectral_convergence_2048": 1.586638,
+              "spectral_convergence_512": 1.582996,
+              "high_band_8_24khz_error_db": 6.234749,
+              "pcen_envelope_corr": -0.012547,
+              "pcen_force_log_mae": 0.368457,
+              "pcen_burst_ratio_pred": 14.653606,
+              "pcen_burst_ratio_gt": 18.43919
+            },
+            "Ego4D-1250": {
+              "future_video_mse": 0.12159,
+              "future_video_psnr_db": 15.171637,
+              "future_audio_signed_rms_error_db": 5.434943,
+              "future_audio_abs_rms_error_db": 5.434943,
+              "prefix_restored_abs_rms_error_db": 19.041196,
+              "spectral_convergence_2048": 2.082764,
+              "spectral_convergence_512": 2.067542,
+              "high_band_8_24khz_error_db": 17.117204,
+              "pcen_envelope_corr": -0.034467,
+              "pcen_force_log_mae": 0.648825,
+              "pcen_burst_ratio_pred": 16.137857,
+              "pcen_burst_ratio_gt": 18.43919
+            }
+          },
+          "provenance": {
+            "source_dataset": "EPIC-KITCHENS-100",
+            "license": "CC BY-NC 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "recording": "P04_29",
+            "split_status": "Recording-disjoint from EPIC-20k (223 train recs) & EPIC-56k (494 train recs)",
+            "modifications": "Model-generated audio-visual continuations; cropped/resampled to 512x512 & 48 kHz stereo"
+          }
+        },
+        {
+          "id": "eval64_20_wipe_off_knife",
+          "index": 20,
+          "index_tag": "20",
+          "category": "wipe_scrub_cloth",
+          "recording": "P08_16",
+          "participant": "P08",
+          "label": "wipe off knife",
+          "text": "wipe off knife",
+          "fps": 19.98,
+          "frames": 65,
+          "observed_frames": 5,
+          "observed_seconds": 0.2503,
+          "duration_seconds": 3.2533,
+          "recording_disjoint_epic20k": true,
+          "recording_disjoint_epic56k": true,
+          "in_domain_arms": [
+            "EPIC-20k",
+            "EPIC-1250"
+          ],
+          "poster_png": "epic_eval64/side_by_side/20_wipe_off_knife_poster.png",
+          "side_by_side_mp4": "epic_eval64/side_by_side/20_wipe_off_knife_compare.mp4",
+          "arm_media": {
+            "GT": {
+              "mp4": "epic_eval64/clips/20_wipe_off_knife/gt.mp4"
+            },
+            "EPIC-20k": {
+              "mp4": "epic_eval64/clips/20_wipe_off_knife/20k_1250.mp4"
+            },
+            "EPIC-1250": {
+              "mp4": "epic_eval64/clips/20_wipe_off_knife/epic_1250.mp4"
+            },
+            "Ego4D-1250": {
+              "mp4": "epic_eval64/clips/20_wipe_off_knife/ego_1250.mp4"
+            }
+          },
+          "av_metrics": {
+            "EPIC-20k": {
+              "future_video_mse": 0.10448,
+              "future_video_psnr_db": 15.830277,
+              "future_audio_signed_rms_error_db": 16.466321,
+              "future_audio_abs_rms_error_db": 16.466321,
+              "prefix_restored_abs_rms_error_db": 2.654288,
+              "spectral_convergence_2048": 6.734647,
+              "spectral_convergence_512": 6.769389,
+              "high_band_8_24khz_error_db": 15.228714,
+              "pcen_envelope_corr": -0.075634,
+              "pcen_force_log_mae": 0.63731,
+              "pcen_burst_ratio_pred": 2.750101,
+              "pcen_burst_ratio_gt": 9.226912
+            },
+            "EPIC-1250": {
+              "future_video_mse": 0.132599,
+              "future_video_psnr_db": 14.795185,
+              "future_audio_signed_rms_error_db": 14.69422,
+              "future_audio_abs_rms_error_db": 14.69422,
+              "prefix_restored_abs_rms_error_db": 0.882186,
+              "spectral_convergence_2048": 5.34655,
+              "spectral_convergence_512": 5.210088,
+              "high_band_8_24khz_error_db": 14.087423,
+              "pcen_envelope_corr": -0.057946,
+              "pcen_force_log_mae": 0.033971,
+              "pcen_burst_ratio_pred": 8.95256,
+              "pcen_burst_ratio_gt": 9.226912
+            },
+            "Ego4D-1250": {
+              "future_video_mse": 0.120244,
+              "future_video_psnr_db": 15.219952,
+              "future_audio_signed_rms_error_db": 15.270802,
+              "future_audio_abs_rms_error_db": 15.270802,
+              "prefix_restored_abs_rms_error_db": 1.458769,
+              "spectral_convergence_2048": 5.802579,
+              "spectral_convergence_512": 5.629904,
+              "high_band_8_24khz_error_db": 12.034889,
+              "pcen_envelope_corr": -0.089413,
+              "pcen_force_log_mae": 0.60651,
+              "pcen_burst_ratio_pred": 2.898275,
+              "pcen_burst_ratio_gt": 9.226912
+            }
+          },
+          "provenance": {
+            "source_dataset": "EPIC-KITCHENS-100",
+            "license": "CC BY-NC 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "recording": "P08_16",
+            "split_status": "Recording-disjoint from EPIC-20k (223 train recs) & EPIC-56k (494 train recs)",
+            "modifications": "Model-generated audio-visual continuations; cropped/resampled to 512x512 & 48 kHz stereo"
+          }
+        },
+        {
+          "id": "eval64_31_remove_pith_from_chilli",
+          "index": 31,
+          "index_tag": "31",
+          "category": "cut_prep_tool",
+          "recording": "P04_27",
+          "participant": "P04",
+          "label": "remove pith from chilli",
+          "text": "remove pith from chilli",
+          "fps": 19.98,
+          "frames": 97,
+          "observed_frames": 5,
+          "observed_seconds": 0.2503,
+          "duration_seconds": 4.8549,
+          "recording_disjoint_epic20k": true,
+          "recording_disjoint_epic56k": true,
+          "in_domain_arms": [
+            "EPIC-20k",
+            "EPIC-1250"
+          ],
+          "poster_png": "epic_eval64/side_by_side/31_remove_pith_from_chilli_poster.png",
+          "side_by_side_mp4": "epic_eval64/side_by_side/31_remove_pith_from_chilli_compare.mp4",
+          "arm_media": {
+            "GT": {
+              "mp4": "epic_eval64/clips/31_remove_pith_from_chilli/gt.mp4"
+            },
+            "EPIC-20k": {
+              "mp4": "epic_eval64/clips/31_remove_pith_from_chilli/20k_1250.mp4"
+            },
+            "EPIC-1250": {
+              "mp4": "epic_eval64/clips/31_remove_pith_from_chilli/epic_1250.mp4"
+            },
+            "Ego4D-1250": {
+              "mp4": "epic_eval64/clips/31_remove_pith_from_chilli/ego_1250.mp4"
+            }
+          },
+          "av_metrics": {
+            "EPIC-20k": {
+              "future_video_mse": 0.085567,
+              "future_video_psnr_db": 16.697534,
+              "future_audio_signed_rms_error_db": 3.926618,
+              "future_audio_abs_rms_error_db": 3.926618,
+              "prefix_restored_abs_rms_error_db": 20.811991,
+              "spectral_convergence_2048": 1.648739,
+              "spectral_convergence_512": 1.648965,
+              "high_band_8_24khz_error_db": 10.775433,
+              "pcen_envelope_corr": -0.045718,
+              "pcen_force_log_mae": 1.066804,
+              "pcen_burst_ratio_pred": 12.898441,
+              "pcen_burst_ratio_gt": 2.02335
+            },
+            "EPIC-1250": {
+              "future_video_mse": 0.088949,
+              "future_video_psnr_db": 16.529182,
+              "future_audio_signed_rms_error_db": 7.39737,
+              "future_audio_abs_rms_error_db": 7.39737,
+              "prefix_restored_abs_rms_error_db": 17.341238,
+              "spectral_convergence_2048": 2.123421,
+              "spectral_convergence_512": 2.117444,
+              "high_band_8_24khz_error_db": 13.938559,
+              "pcen_envelope_corr": -0.021279,
+              "pcen_force_log_mae": 0.851477,
+              "pcen_burst_ratio_pred": 9.261848,
+              "pcen_burst_ratio_gt": 2.02335
+            },
+            "Ego4D-1250": {
+              "future_video_mse": 0.089654,
+              "future_video_psnr_db": 16.494911,
+              "future_audio_signed_rms_error_db": 6.239937,
+              "future_audio_abs_rms_error_db": 6.239937,
+              "prefix_restored_abs_rms_error_db": 18.498671,
+              "spectral_convergence_2048": 2.376436,
+              "spectral_convergence_512": 2.493545,
+              "high_band_8_24khz_error_db": 4.103934,
+              "pcen_envelope_corr": -0.044964,
+              "pcen_force_log_mae": 0.462362,
+              "pcen_burst_ratio_pred": 5.602241,
+              "pcen_burst_ratio_gt": 2.02335
+            }
+          },
+          "provenance": {
+            "source_dataset": "EPIC-KITCHENS-100",
+            "license": "CC BY-NC 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "recording": "P04_27",
+            "split_status": "Recording-disjoint from EPIC-20k (223 train recs) & EPIC-56k (494 train recs)",
+            "modifications": "Model-generated audio-visual continuations; cropped/resampled to 512x512 & 48 kHz stereo"
+          }
+        },
+        {
+          "id": "eval64_33_rinse_fork",
+          "index": 33,
+          "index_tag": "33",
+          "category": "wash_water_faucet",
+          "recording": "P07_12",
+          "participant": "P07",
+          "label": "rinse fork",
+          "text": "rinse fork",
+          "fps": 19.98,
+          "frames": 97,
+          "observed_frames": 5,
+          "observed_seconds": 0.2503,
+          "duration_seconds": 4.8549,
+          "recording_disjoint_epic20k": true,
+          "recording_disjoint_epic56k": true,
+          "in_domain_arms": [
+            "EPIC-20k",
+            "EPIC-1250"
+          ],
+          "poster_png": "epic_eval64/side_by_side/33_rinse_fork_poster.png",
+          "side_by_side_mp4": "epic_eval64/side_by_side/33_rinse_fork_compare.mp4",
+          "arm_media": {
+            "GT": {
+              "mp4": "epic_eval64/clips/33_rinse_fork/gt.mp4"
+            },
+            "EPIC-20k": {
+              "mp4": "epic_eval64/clips/33_rinse_fork/20k_1250.mp4"
+            },
+            "EPIC-1250": {
+              "mp4": "epic_eval64/clips/33_rinse_fork/epic_1250.mp4"
+            },
+            "Ego4D-1250": {
+              "mp4": "epic_eval64/clips/33_rinse_fork/ego_1250.mp4"
+            }
+          },
+          "av_metrics": {
+            "EPIC-20k": {
+              "future_video_mse": 0.016584,
+              "future_video_psnr_db": 23.823763,
+              "future_audio_signed_rms_error_db": 3.781732,
+              "future_audio_abs_rms_error_db": 3.781732,
+              "prefix_restored_abs_rms_error_db": 10.932167,
+              "spectral_convergence_2048": 1.709751,
+              "spectral_convergence_512": 1.687399,
+              "high_band_8_24khz_error_db": 0.424786,
+              "pcen_envelope_corr": 0.040453,
+              "pcen_force_log_mae": 0.091642,
+              "pcen_burst_ratio_pred": 5.138676,
+              "pcen_burst_ratio_gt": 6.551759
+            },
+            "EPIC-1250": {
+              "future_video_mse": 0.015837,
+              "future_video_psnr_db": 24.02384,
+              "future_audio_signed_rms_error_db": 1.686238,
+              "future_audio_abs_rms_error_db": 1.686238,
+              "prefix_restored_abs_rms_error_db": 13.027659,
+              "spectral_convergence_2048": 1.434104,
+              "spectral_convergence_512": 1.432805,
+              "high_band_8_24khz_error_db": 3.31603,
+              "pcen_envelope_corr": -0.023669,
+              "pcen_force_log_mae": 0.226797,
+              "pcen_burst_ratio_pred": 9.556055,
+              "pcen_burst_ratio_gt": 6.551759
+            },
+            "Ego4D-1250": {
+              "future_video_mse": 0.016602,
+              "future_video_psnr_db": 23.818947,
+              "future_audio_signed_rms_error_db": 1.520695,
+              "future_audio_abs_rms_error_db": 1.520695,
+              "prefix_restored_abs_rms_error_db": 13.193202,
+              "spectral_convergence_2048": 1.595282,
+              "spectral_convergence_512": 1.594005,
+              "high_band_8_24khz_error_db": 7.671194,
+              "pcen_envelope_corr": -0.025651,
+              "pcen_force_log_mae": 0.544831,
+              "pcen_burst_ratio_pred": 15.748723,
+              "pcen_burst_ratio_gt": 6.551759
+            }
+          },
+          "provenance": {
+            "source_dataset": "EPIC-KITCHENS-100",
+            "license": "CC BY-NC 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "recording": "P07_12",
+            "split_status": "Recording-disjoint from EPIC-20k (223 train recs) & EPIC-56k (494 train recs)",
+            "modifications": "Model-generated audio-visual continuations; cropped/resampled to 512x512 & 48 kHz stereo"
+          }
+        }
+      ],
+      "metrics_n64": {
+        "EPIC-20k": {
+          "count": 64,
+          "bootstrap_95ci": {
+            "balanced_pareto_loss": [
+              1.526603,
+              1.913419
+            ],
+            "future_video_mse": [
+              0.116043,
+              0.144012
+            ],
+            "future_video_psnr_db": [
+              14.876292,
+              16.184311
+            ],
+            "future_audio_abs_rms_error_db": [
+              5.512017,
+              8.185939
+            ],
+            "spectral_convergence_2048": [
+              2.034105,
+              3.247082
+            ],
+            "high_band_8_24khz_error_db": [
+              5.676829,
+              9.032681
+            ],
+            "pcen_envelope_corr": [
+              -0.009478,
+              0.040707
+            ],
+            "pcen_force_log_mae": [
+              0.23018,
+              0.369794
+            ]
+          },
+          "balanced_pareto_loss": 1.715681,
+          "future_video_mse": 0.129199,
+          "future_video_psnr_db": 15.495134,
+          "future_audio_abs_rms_error_db": 6.830883,
+          "spectral_convergence_2048": 2.609768,
+          "high_band_8_24khz_error_db": 7.288676,
+          "pcen_envelope_corr": 0.015066,
+          "pcen_force_log_mae": 0.295469
+        },
+        "EPIC-1250": {
+          "count": 64,
+          "bootstrap_95ci": {
+            "balanced_pareto_loss": [
+              1.627721,
+              2.074092
+            ],
+            "future_video_mse": [
+              0.118637,
+              0.147985
+            ],
+            "future_video_psnr_db": [
+              14.77325,
+              16.056299
+            ],
+            "future_audio_abs_rms_error_db": [
+              6.014912,
+              8.779634
+            ],
+            "spectral_convergence_2048": [
+              2.331447,
+              3.84719
+            ],
+            "high_band_8_24khz_error_db": [
+              6.357733,
+              9.537378
+            ],
+            "pcen_envelope_corr": [
+              -0.014177,
+              0.043673
+            ],
+            "pcen_force_log_mae": [
+              0.257342,
+              0.387773
+            ]
+          },
+          "balanced_pareto_loss": 1.838474,
+          "future_video_mse": 0.132846,
+          "future_video_psnr_db": 15.384711,
+          "future_audio_abs_rms_error_db": 7.36299,
+          "spectral_convergence_2048": 3.027941,
+          "high_band_8_24khz_error_db": 7.909183,
+          "pcen_envelope_corr": 0.013357,
+          "pcen_force_log_mae": 0.319615
+        },
+        "Ego4D-1250": {
+          "count": 64,
+          "bootstrap_95ci": {
+            "balanced_pareto_loss": [
+              1.948457,
+              2.496513
+            ],
+            "future_video_mse": [
+              0.122151,
+              0.154176
+            ],
+            "future_video_psnr_db": [
+              14.651595,
+              15.930423
+            ],
+            "future_audio_abs_rms_error_db": [
+              7.245025,
+              10.282642
+            ],
+            "spectral_convergence_2048": [
+              2.791847,
+              5.42718
+            ],
+            "high_band_8_24khz_error_db": [
+              11.077054,
+              14.250681
+            ],
+            "pcen_envelope_corr": [
+              -0.013422,
+              0.032195
+            ],
+            "pcen_force_log_mae": [
+              0.402041,
+              0.575687
+            ]
+          },
+          "balanced_pareto_loss": 2.198236,
+          "future_video_mse": 0.137624,
+          "future_video_psnr_db": 15.252908,
+          "future_audio_abs_rms_error_db": 8.739695,
+          "spectral_convergence_2048": 3.922464,
+          "high_band_8_24khz_error_db": 12.652258,
+          "pcen_envelope_corr": 0.008432,
+          "pcen_force_log_mae": 0.485791
+        }
+      }
+    }
+  }
+}
